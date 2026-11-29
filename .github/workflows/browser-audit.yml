@@ -1,0 +1,51 @@
+name: Isolated browser audit
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/browser-audit.yml'
+      - 'qa/**'
+      - '**/*.html'
+      - '**/*.css'
+      - '**/*.js'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Install open-source browser tools
+        run: |
+          npm install --prefix qa --no-audit --no-fund --ignore-scripts playwright@1.51.1 axe-core@4.10.3 @supabase/supabase-js@2.49.4
+          test -f qa/node_modules/@supabase/supabase-js/dist/umd/supabase.js
+          qa/node_modules/.bin/playwright install --with-deps chromium
+      - name: Preliminary legal content screening
+        env:
+          QA_JURISDICTION: 'Moldova'
+        run: node qa/legal-screen.cjs
+      - name: Run isolated browser profiles
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/qa-http.log 2>&1 &
+          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
+          node qa/browser-audit.cjs
+
+      - name: Consolidate specialist reports
+        if: always()
+        run: node qa/summarize.cjs
+
+      - name: Install Lighthouse
+        run: npm install --prefix qa --no-audit --no-fund --ignore-scripts lighthouse@12.4.0
+      - name: Lighthouse offline network namespace
+        run: |
+          export CHROME_PATH="$(node -e "console.log(require('./qa/node_modules/playwright').chromium.executablePath())")"
+          sudo --preserve-env=CHROME_PATH,PATH unshare --net bash -c '
+            set -eu
+            ip link set lo up
+            python3 -m http.server 8767 --bind 127.0.0.1 >/tmp/qa-lighthouse.log 2>&1 &
+            trap "kill $!" EXIT
+            for i in $(seq 1 15); do curl -fsS http://127.0.0.1:8767/ >/dev/null && break; sleep 1; done
+            timeout 100 qa/node_modules/.bin/lighthouse http://127.0.0.1:8767/ --chrome-flags="--headless --no-sandbox" --only-categories=performance,seo,best-practices --output=json --output-path=./lighthouse-report.json --quiet
+            node -e "const r=require(\"./lighthouse-report.json\"); console.log(JSON.stringify(Object.fromEntries(Object.entries(r.categories).map(([k,v])=>[k,v.score])),null,2))"
+          '
