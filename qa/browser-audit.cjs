@@ -6,7 +6,7 @@ const fs=require('node:fs');
  const personas=['first-visit','keyboard-navigation','small-screen','large-text','returning-visitor'];
  for(const profile of [{name:'mobile',width:390,height:844},{name:'desktop',width:1440,height:900},{name:'tablet',width:768,height:1024}]){
  const context=await browser.newContext({viewport:{width:profile.width,height:profile.height},serviceWorkers:'block'});
- await context.route('**/*',r=>{const u=new URL(r.request().url());return u.hostname==='127.0.0.1'&&['GET','HEAD'].includes(r.request().method())?r.continue():r.abort()});
+ await context.route('**/*',r=>{const u=new URL(r.request().url());if(u.href==='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js')return r.fulfill({path:require('node:path').join(__dirname,'node_modules/@supabase/supabase-js/dist/umd/supabase.js'),contentType:'application/javascript'});return u.hostname==='127.0.0.1'&&['GET','HEAD'].includes(r.request().method())?r.continue():r.abort()});
  const page=await context.newPage();const errors=[];const blocked=[];page.on('requestfailed',r=>{if(!r.url().startsWith('http://127.0.0.1:8765/'))blocked.push(new URL(r.url()).hostname)});
  page.on('pageerror',e=>errors.push(e.message));
  await page.goto('http://127.0.0.1:8765/',{waitUntil:'domcontentloaded'});
