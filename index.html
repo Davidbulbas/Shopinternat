@@ -1,240 +1,619 @@
+<!doctype html><html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shop Internat | ShopInternat – Magazin online pentru internat</title><meta name="description" content="Shop Internat (ShopInternat) – magazin online pentru elevii de la internat. Comandă gustări, băuturi și produse alimentare simplu, direct de pe telefon."><meta name="robots" content="index, follow"><link rel="canonical" href="https://shopinternat.vercel.app/"><meta property="og:type" content="website"><meta property="og:site_name" content="ShopInternat"><meta property="og:title" content="Shop Internat | ShopInternat"><meta property="og:description" content="Magazinul online al internatului. Comandă gustări și băuturi rapid, direct de pe telefon."><meta property="og:url" content="https://shopinternat.vercel.app/"><style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7fa;color:#17212b;font:16px Arial}header{background:#176b49;color:white;padding:18px;display:flex;gap:14px;align-items:center}h1{margin:0;font-size:25px}header p{margin:5px 0}main{max-width:1100px;margin:auto;padding:18px}.panel,.product,.notice{background:white;border-radius:14px;padding:16px;margin-bottom:15px;box-shadow:0 2px 8px #0001}.notice{background:#e4f3e9}button{background:#176b49;color:white;border:0;border-radius:9px;padding:10px 14px;cursor:pointer;font:inherit}button:disabled{opacity:.5}input,select{padding:10px;border:1px solid #ccc;border-radius:9px;font:inherit;max-width:100%}.field{width:100%;margin:7px 0 12px}.hidden{display:none!important}.tabs,.categories{display:flex;gap:8px;overflow-x:auto;margin:10px 0}.tabs button,.categories button{white-space:nowrap;background:white;color:#176b49;border:1px solid #c4dccc}.tabs .active,.categories .active{background:#176b49;color:white}.products{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}.product{margin:0}.product img{width:100%;height:125px;object-fit:contain}.product-image-missing{height:125px;display:flex;align-items:center;justify-content:center;background:#f1f4f2;color:#66756c;border-radius:9px;font-size:12px;text-align:center;padding:8px}.product h3{font-size:15px;min-height:55px}.price{font-weight:bold;color:#176b49}.product button{width:100%}.cart-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;border-bottom:1px solid #ddd;padding:10px 0}.cart-row button{padding:6px 10px}.order{padding:15px;margin:10px 0;background:#f8faf9;border:1px solid #e1eae3;border-radius:12px}.track{border-left:4px solid #176b49;padding:13px;background:#edf7f0;border-radius:10px;margin:10px 0}.history-entry{border-bottom:1px solid #ddd;padding:14px 0}.admin-product{display:grid;grid-template-columns:2fr 1fr 1fr auto auto;gap:8px;padding:10px 0;border-bottom:1px solid #ddd}.admin-product input{width:100%}.day{display:flex;gap:12px;padding:12px;border-bottom:1px solid #ddd}.hamburger{background:transparent;font-size:26px}.overlay{position:fixed;inset:0;background:#0008;z-index:10}.drawer{position:fixed;inset:0 auto 0 0;width:min(340px,88vw);background:white;z-index:11;padding:22px;box-shadow:0 0 25px #0004;overflow:auto}.drawer button{display:block;width:100%;text-align:left;margin:10px 0}.drawer .close{background:#eee;color:#222}.support{background:#e9f4ec;padding:15px;border-radius:12px}.support a{color:#176b49}@media(max-width:600px){.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.product{padding:10px;min-width:0}.product img{height:105px}.product h3{font-size:14px;min-height:48px;overflow-wrap:anywhere}.product button{font-size:13px;padding:9px 5px}.product .field{min-width:0}.admin-product{grid-template-columns:1fr 1fr}.admin-product .wide{grid-column:1/-1}}
 
-<!DOCTYPE html>
-<html lang="ro">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ShopInternat</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f5f7fa;color:#17212b}
-header{background:#176b49;color:white;padding:22px 16px}
-header h1{margin:0;font-size:28px}
-header p{margin:8px 0 0}
-main{max-width:1050px;margin:auto;padding:18px}
-.notice{background:#e4f3e9;padding:14px;border-radius:12px;margin-bottom:16px}
-input,button{font:inherit}
-#search{width:100%;padding:14px;border:1px solid #ddd;border-radius:12px;margin-bottom:18px}
-.products{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:12px}
-.product{background:white;border-radius:14px;padding:15px;box-shadow:0 2px 8px #0000000b}
-.product h3{font-size:15px;min-height:55px}
-.price{font-size:19px;font-weight:bold;color:#176b49}
-button{background:#176b49;color:white;border:0;border-radius:9px;padding:10px;cursor:pointer}
-.product button{width:100%}
-.cart{background:white;border-radius:14px;padding:18px;margin-top:25px}
-.cart-row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #eee}
-.cart-row button{padding:7px 12px;min-width:36px}
-.cart-row{align-items:center;flex-wrap:wrap}
-.cart-controls{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
-.cart-name{flex:1;min-width:140px}
-.cart-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-.secondary{background:#e8f0eb;color:#176b49}
-.feedback{color:#176b49;min-height:20px}
-small{color:#666}
-</style>
-</head>
-<body>
-<header>
-<h1>🛒 ShopInternat</h1>
-<p>Magazinul colegilor din internat</p>
-</header>
-<main>
-<div class="notice">
-<b>Program:</b> Luni, Marți, Joi și Vineri.<br>
-Comenzi până la 20:00. Livrare aproximativ 21:00–21:30.<br>
-Abonament săptămânal: 100 MDL.
-</div>
+/* Premium visual refresh: presentation only, no order/auth logic changes */
+:root{--ink:#172b28;--muted:#687973;--brand:#145b49;--brand-dark:#104739;--line:#e2e9e5;--paper:#fff;--soft:#f3f6f3}
+html{scroll-behavior:smooth}body{background:linear-gradient(160deg,#f7f9f6 0%,#edf2ee 100%);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5;min-height:100vh}
+header{background:linear-gradient(115deg,#103e34,#17624e);padding:21px max(18px,calc((100vw - 1100px)/2 + 18px));box-shadow:0 6px 24px #0e493329;border-bottom:1px solid #ffffff20}
+header h1{font-size:clamp(23px,4vw,29px);font-weight:760;letter-spacing:-.7px}header p{color:#d1e4d9;font-size:13px;letter-spacing:.2px}
+main{padding-top:25px;padding-bottom:75px}
+.panel,.product,.notice{border:1px solid var(--line);border-radius:19px;box-shadow:0 6px 22px #173c2d0a,0 1px 3px #173c2d0a;background:var(--paper)}
+.panel{padding:clamp(17px,3vw,25px)}.notice{background:linear-gradient(120deg,#eaf3ed,#f5f9f5);border-color:#d4e6d9;line-height:1.8;border-left:4px solid #357f65}
+h2,h3{letter-spacing:-.4px}h2{font-weight:730}small{color:var(--muted);line-height:1.6}
+button{background:var(--brand);border:1px solid transparent;border-radius:12px;font-weight:600;transition:transform .2s ease,background-color .2s ease,box-shadow .2s ease,border-color .2s ease;box-shadow:0 2px 6px #103e3412;touch-action:manipulation}
+button:not(:disabled):hover{background:#1b735b;transform:translateY(-2px);box-shadow:0 7px 16px #145b4925}
+button:not(:disabled):active{transform:scale(.975);box-shadow:0 2px 5px #145b491c}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #90c7a9;outline-offset:3px}
+button:disabled{cursor:not-allowed}
+input,select,textarea{border-radius:12px;border:1px solid #d4dfd9;background:#fcfdfc;transition:border-color .2s ease,box-shadow .2s ease}
+input:focus,select:focus,textarea:focus{border-color:#3e8e70;box-shadow:0 0 0 3px #2f90651b;outline:none}
+.tabs,.categories{gap:9px;padding-bottom:5px}.tabs button,.categories button{border-color:#d9e7df;background:#f8fbf9;color:#205a49;box-shadow:none}.tabs .active,.categories .active{background:var(--brand);color:white;border-color:var(--brand)}
+.product{overflow:hidden;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}.product:hover{transform:translateY(-3px);border-color:#c5dcd0;box-shadow:0 11px 26px #153e2a16}.product img{border-radius:12px;background:#fafcfa}.price{color:var(--brand-dark);font-weight:750}
+.cart-row{border-color:#e9efeb}.order{background:#fbfcfb;border-color:var(--line);border-radius:15px}.track{background:#eff7f1;border-left-color:#337d60}
+.drawer{background:#fbfcfa;box-shadow:10px 0 45px #0b2b2440;animation:shopSlide .24s ease-out}.drawer button{border-radius:12px}.overlay{backdrop-filter:blur(3px);animation:shopFade .2s ease-out}
+#checkoutBtn{width:100%;padding:15px 18px;font-weight:730;letter-spacing:.1px;background:linear-gradient(110deg,#145b49,#22785c)}
+#checkoutMessage:not(:empty){padding:12px 14px;background:#f0f5f0;border:1px solid #dbe8dc;border-radius:12px}
+#adminPanel{border-top:3px solid #337e64}
+.cart-fab{background:linear-gradient(145deg,#165d49,#248263)!important;box-shadow:0 8px 24px #104c3960!important}
+.cart-modal,.shop-extra-panel{border:1px solid #e3ebe5!important;border-radius:22px!important;box-shadow:0 22px 65px #0c332b35!important;animation:shopPop .27s cubic-bezier(.2,.8,.2,1) both}
+.cart-modal-back,.shop-extra-overlay,.subscription-overlay,#inactive-subscription-modal{backdrop-filter:blur(5px);animation:shopFade .2s ease-out}
+.subscription-overlay>*,#inactive-subscription-modal>*,.shop-extra-overlay>*,.cart-modal:not(.hidden){animation:shopPop .27s cubic-bezier(.2,.8,.2,1) both}
+.shop-extra-panel button{transition:transform .2s ease,filter .2s ease}.shop-extra-panel button:hover{filter:brightness(1.07)}
+@keyframes shopFade{from{opacity:0}to{opacity:1}}@keyframes shopPop{from{opacity:0;transform:translateY(15px) scale(.975)}to{opacity:1;transform:translateY(0) scale(1)}}@keyframes shopSlide{from{transform:translateX(-22px);opacity:.6}to{transform:translateX(0);opacity:1}}
+@media(max-width:600px){header{padding:18px}.panel{padding:17px}.product{border-radius:15px}.product:hover{transform:none}.notice{font-size:14px}.tabs button,.categories button{padding:10px 12px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 
-<h2>Produse</h2>
-<input id="search" placeholder="🔎 Caută un produs...">
-<div class="products" id="products"></div>
+/* ShopInternat — warm graphite / muted champagne premium palette */
+:root{--ink:#292b2b;--muted:#746f69;--brand:#393f43;--brand-dark:#252b30;--line:#dcd5ca;--paper:#eee9e0;--soft:#e7e0d5;--accent:#9d8260}
+body{background:linear-gradient(145deg,#d8d2c7 0%,#e3ddd2 48%,#d7d1c6 100%);color:#292b2b;font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif;letter-spacing:.05px}
+header{background:linear-gradient(115deg,#242a2e,#42494b);border-bottom:1px solid #a58b6555;box-shadow:0 7px 26px #24272824}
+header h1{font-weight:780;letter-spacing:-1.15px;color:#f5efe5}header p{color:#d5c9b9;letter-spacing:.35px}
+h1,h2,h3{letter-spacing:-.7px}h2{font-weight:740;color:#292c2d}h3{font-weight:690;color:#353838}
+.panel,.product,.notice{background:#eee9e1;border:1px solid #d8d0c3;box-shadow:0 7px 22px #37312a13,0 1px 3px #37312a0a}
+.notice{background:linear-gradient(120deg,#e2dbcf,#eee7db);border-color:#cfc4b3;border-left:4px solid #a78b65;color:#383b3a}
+.notice b{color:#303335}
+button{background:#393f43;color:#f7f2e9;box-shadow:0 3px 8px #292b2b18}
+button:not(:disabled):hover{background:#50575a;box-shadow:0 8px 17px #30333327}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline-color:#b39a76}
+.tabs button,.categories button{background:#e6dfd4;color:#474642;border-color:#d1c6b7}
+.tabs button:hover,.categories button:hover{background:#d8cebf;color:#292b2b}
+.tabs .active,.categories .active{background:#393f43!important;color:#f6f0e7!important;border-color:#393f43!important}
+input,select,textarea{background:#f5f0e7;border-color:#cfc5b7;color:#292b2b}
+input::placeholder,textarea::placeholder{color:#817b72}
+input:focus,select:focus,textarea:focus{border-color:#a38b68;box-shadow:0 0 0 3px #aa906b26}
+.product{background:#eee9e1}.product img{background:#f4f0e8}.product:hover{border-color:#b9aa96;box-shadow:0 12px 25px #3c33231b}
+.price{color:#655036;font-weight:780}.product-image-missing{background:#e1dbd1;color:#716b62}
+.cart-row,.history-entry,.admin-product,.day{border-color:#d8d0c4}
+.order{background:#e9e3da;border-color:#d4cbbd}.track{background:#e4e0d5;border-left-color:#9d8260}
+.drawer{background:#e9e4dc;color:#292b2b}.drawer .close{background:#d8d0c5;color:#323538}
+.support{background:#ded8cd}.support a{color:#5d4c39}
+#checkoutBtn{background:linear-gradient(110deg,#33393d,#555b5d);color:#f8f2e9}
+#checkoutMessage:not(:empty){background:#e7e1d5;border-color:#cfc3b3}
+#adminPanel{border-top-color:#a58a63}
+.cart-fab{background:linear-gradient(145deg,#343b3e,#535b5d)!important;box-shadow:0 9px 23px #272b2b55!important}
+.cart-count{background:#9b674e!important}
+.cart-modal,.shop-extra-panel{background:#eee9e1!important;color:#292b2b!important;border-color:#d2c8b9!important}
+.shop-extra-panel button{background:#393f43;color:#f6f0e7}
+.shop-extra-menu button,.shop-extra-link{background:#e1d9cc;color:#3e4140}
+.shop-extra-panel input,.shop-extra-panel textarea{background:#f5f0e7;border-color:#d0c4b4}
+.client-progress-step.active{color:#685337!important}.client-progress-step.passed .client-progress-dot,.client-progress-fill{background:#9d8260!important}
+#adminOrders select{background:#f0ebe2!important;color:#343637!important;border-color:#cbbda9!important}
+#inactive-subscription-modal>section,.subscription-overlay>section{background:#eee9e1!important;color:#292b2b!important}
+small{color:#716c65}
+@media(max-width:600px){body{background:#ded8ce}.panel,.product,.notice{box-shadow:0 4px 16px #39342d11}}
+.product-image-missing{min-height:125px;border:1px dashed #c5b7a4;background:linear-gradient(140deg,#e9e2d7,#f3eee6);color:#74685a;font-weight:600;letter-spacing:.15px}@media(max-width:600px){.product-image-missing{min-height:105px}}
+/* Catalog categorii: vizibil, fără a schimba navigarea existentă */
+.category-catalog{background:linear-gradient(135deg,#edf7f1,#f8fbf9);border:2px solid #b4d8c4;border-radius:16px;padding:13px 12px 10px;margin:14px 0 19px;box-shadow:0 4px 15px #176b4914}
+.category-catalog-heading{font-weight:800;font-size:15px;color:#145b40;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
+.category-catalog-heading span{font-size:11px;font-weight:500;color:#527565;white-space:nowrap}
+.category-catalog .categories{margin:0;padding:3px 2px 8px;gap:9px;scrollbar-width:thin;scrollbar-color:#8cbaa0 transparent}
+.category-catalog .categories button{padding:11px 16px;border-radius:999px;border:1.5px solid #9ec9b0;background:#fff;color:#185b41;font-weight:700;box-shadow:0 2px 5px #176b4912;transition:background .15s,transform .15s,box-shadow .15s}
+.category-catalog .categories button.active{background:#176b49;color:#fff;border-color:#176b49;box-shadow:0 3px 10px #176b4940}
+.category-catalog .categories button:focus-visible{outline:3px solid #e1a73a;outline-offset:2px}
+@media(max-width:400px){.category-catalog-heading{font-size:14px}.category-catalog-heading span{font-size:10px}.category-catalog .categories button{padding:10px 13px}}
 
-<section class="cart">
-<h2>🛍️ Coșul meu</h2>
-<div id="cartItems">Coșul este gol.</div>
-<h2 id="total">Total: 0 MDL</h2>
-<div class="cart-actions"><button id="clearCart" class="secondary" type="button">Golește coșul</button></div>
-<p class="feedback" id="cartFeedback" role="status" aria-live="polite"></p>
-<small>Versiune de test. Trimiterea comenzilor și plățile nu sunt încă activate.</small>
-</section>
-</main>
+/* Navigare compactă mobilă, vizibilă pe parcursul derulării */
+.floating-nav{position:fixed;top:12px;left:12px;z-index:9;display:flex;align-items:center;gap:6px;padding:5px;background:#ffffffed;border:1px solid #d4d9d4;border-radius:15px;box-shadow:0 4px 17px #2223;transition:transform .3s ease,box-shadow .3s ease;max-width:calc(100vw - 24px)}
+.floating-nav button{margin:0;border-radius:10px;height:36px;padding:0 10px;background:#333b38;color:#fff;font-size:14px;font-weight:700;white-space:nowrap}
+.floating-nav .hamburger{width:38px;padding:0;font-size:22px;line-height:1}
+.floating-nav #howItWorksBtn{background:#edf2ed;color:#304238;border:1px solid #d7e1d8;font-size:13px}
+.floating-nav #howItWorksBtn span{font-weight:600}
+.floating-nav.at-end{transform:translateY(-3px);box-shadow:0 2px 10px #2222}
+header{padding-left:max(18px,calc((100vw - 1100px)/2 + 18px))}
+@media(max-width:600px){header{padding-top:67px!important;padding-bottom:16px!important}.floating-nav{top:8px;left:8px;padding:4px;gap:4px}.floating-nav button{height:34px}.floating-nav #howItWorksBtn{font-size:12px;padding:0 9px}}
+@media(prefers-reduced-motion:reduce){.floating-nav{transition:none}}
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="./supabase-config.js"></script>
-<script>
-let products = [];
-const CART_KEY = "shopinternat_cart_v1";
-function readCart() {
-  try {
-    const saved = JSON.parse(localStorage.getItem(CART_KEY) || "{}");
-    if (!saved || typeof saved !== "object" || Array.isArray(saved)) return {};
-    return Object.fromEntries(Object.entries(saved).filter(([id, qty]) => id && Number.isSafeInteger(qty) && qty > 0 && qty <= 999));
-  } catch { return {}; }
+/* Categorii: aspect simplu, natural, fără efect artificial */
+.category-catalog{background:#f8faf8;border:1px solid #d9e3dc;border-radius:13px;box-shadow:none}
+.category-catalog-heading{font-weight:700;color:#31473a}
+.category-catalog .categories button{background:#fff;border:1px solid #d7e1d8;color:#365344;box-shadow:none;font-weight:600;transition:background .15s,color .15s}
+.category-catalog .categories button.active{background:#315c46;border-color:#315c46;color:#fff;box-shadow:none}
+
+/* Butoanele principale rămân în antet; doar meniul și ghidul urmăresc derularea */
+header{display:flex;flex-wrap:wrap;align-items:center;gap:16px;justify-content:space-between}
+.header-brand{min-width:0;flex:1 1 230px}
+.header-actions{display:flex;flex-direction:column;gap:9px;flex:0 1 290px}
+.header-actions button{background:#e7f0e9;color:#245d42;text-align:left;border-radius:11px;padding:12px 14px;font-size:14px;font-weight:650;border:1px solid #d0e0d5}
+.header-actions button:hover{background:#d8e9dc}
+@media(max-width:600px){header{padding-top:67px!important;align-items:stretch}.header-actions{flex:1 1 100%;gap:8px}.header-actions button{padding:11px 13px}.floating-nav #howItWorksBtn span{font-size:11px}}
+@keyframes loginErrorShake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}.login-password-error{border:2px solid #d93636!important;background:#fff1f1!important;box-shadow:0 0 0 3px #d9363620!important;animation:loginErrorShake .35s ease}.login-error-text{display:block;color:#c62828;font-size:13px;font-weight:700;margin:-5px 0 12px}.shop-logo-title{margin:0;line-height:1}.shop-logo{display:block;width:min(370px,68vw);height:auto;max-height:78px}.header-brand{min-width:0}.linella-price-banner{display:flex;align-items:center;justify-content:center;gap:10px;width:fit-content;max-width:100%;margin:0 auto 18px;padding:12px 18px;border-radius:13px;background:#e2f2e7;border:1.5px solid #82b99a;color:#145b3d;text-align:center;box-shadow:0 3px 12px #165f3820;font-size:clamp(13px,2.7vw,16px);line-height:1.35;letter-spacing:.15px}.linella-price-banner strong{font-weight:800}.linella-price-icon{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#176b49;color:white;font-size:17px;font-weight:800}@media(max-width:480px){.linella-price-banner{padding:11px 12px;gap:8px}}.admin-help{color:#64746b;font-size:14px;margin:0 0 12px}.admin-product-count{font-size:13px;color:#64746b;margin:7px 0 13px}.admin-product{display:grid;grid-template-columns:minmax(0,2fr) minmax(100px,1fr) minmax(0,1fr);gap:10px 12px;padding:15px;margin:10px 0;border:1px solid #dce9df;border-radius:13px;background:#fbfdfb;box-shadow:0 2px 8px #153e2a0b}.admin-product-heading{grid-column:1/-1;display:flex;justify-content:space-between;gap:10px;align-items:center}.admin-product-heading strong{font-size:15px}.admin-product-heading small{color:#78867d}.admin-product-field{display:flex;flex-direction:column;gap:5px;min-width:0;font-size:12px;font-weight:700;color:#52685a}.admin-product-field .field{width:100%;margin:0;min-width:0;box-sizing:border-box}.admin-product-actions{grid-column:1/-1;display:flex;align-items:center;gap:12px;flex-wrap:wrap}.admin-product-available{display:flex;align-items:center;gap:7px;font-size:13px}.admin-product-available input{width:auto}.admin-product-save{margin-left:auto}.admin-product-feedback{font-size:13px}.admin-product-feedback.success{color:#176b49}.admin-product-feedback.error{color:#ba2828}@media(max-width:600px){.admin-product{grid-template-columns:minmax(0,1fr) minmax(90px,.65fr)}.admin-product-field:nth-of-type(3){grid-column:1/-1}.admin-product-actions{gap:9px}}.admin-product-thumb{width:56px;height:56px;flex:0 0 56px;border:1px solid #e1e9e3;border-radius:10px;background:#fff;display:grid;place-items:center;overflow:hidden;font-size:23px}.admin-product-thumb img{width:100%;height:100%;object-fit:contain;padding:3px}.admin-product-heading strong{flex:1;min-width:0;overflow-wrap:anywhere}@media(max-width:480px){.admin-product-thumb{width:48px;height:48px;flex-basis:48px}}.budget-combos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:16px}.budget-combo{border:1px solid #d8e7dd;border-radius:12px;padding:12px;background:#f9fcfa}.budget-combo strong{display:block;margin-bottom:10px}.budget-combo-items{display:grid;gap:7px;margin-bottom:12px}.budget-combo-items>div{display:flex;align-items:center;gap:9px;font-size:13px}.budget-combo-items img{width:38px;height:38px;object-fit:contain;border-radius:6px;background:white}.budget-combo button{width:100%;font-size:13px}.budget-toggle{display:flex;justify-content:space-between;align-items:center;width:100%;padding:13px 16px;border-radius:12px;font-size:17px;font-weight:700;transition:transform .2s,box-shadow .2s}.budget-toggle:active{transform:scale(.975)}.budget-chevron{display:inline-block;transition:transform .25s;font-size:24px}.budget-toggle[aria-expanded="true"] .budget-chevron{transform:rotate(180deg)}.budget-content:not([hidden]){animation:budget-reveal .28s ease-out}.budget-content[hidden]{display:none}@keyframes budget-reveal{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}.cart-suggestions{margin:12px 0;display:grid;gap:8px}.cart-suggestion{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid #dce9e1;border-radius:10px;padding:9px;font-size:13px}.cart-suggestion button{flex-shrink:0;padding:8px 10px;font-size:12px}.reward-pending{padding:12px;border-radius:10px;background:#fff4df;color:#765020}.drawer #menuLoyalty,.drawer #menuReferral{width:100%;text-align:left}.payment-choice{border:1px solid #d8e7df;border-radius:12px;margin:12px 0;padding:12px}.payment-choice label{display:block;padding:8px 0}.payment-choice input{accent-color:#176b49}.payment-choice p{font-size:13px;color:#5c6570}
+/* Director-only visual refresh: no changes to orders, roles or workflows */
+#adminPanel{max-width:1100px;margin-inline:auto;padding:clamp(16px,3vw,30px)!important;background:#f8faf8!important;border:1px solid #e0e8e2!important;border-radius:24px!important}
+#adminPanel .director-intro{display:flex;justify-content:space-between;align-items:center;gap:16px;background:linear-gradient(120deg,#174d3d,#267358);color:white;padding:22px 25px;border-radius:19px;margin-bottom:20px}
+#adminPanel .director-intro h2{color:#fff;margin:4px 0 6px;font-size:clamp(23px,4vw,32px)}
+#adminPanel .director-intro p{margin:0;color:#d9eee3;font-size:14px}
+#adminPanel .director-eyebrow{font-size:11px;letter-spacing:1.6px;font-weight:800;color:#bde5c9}
+#adminPanel .director-icon{font-size:38px;opacity:.8}
+#adminPanel .tabs{display:flex;gap:9px;overflow-x:auto;padding:5px 2px 14px;margin-bottom:14px;scrollbar-width:thin}
+#adminPanel .tabs button{flex:0 0 auto;min-height:45px;border-radius:12px;padding:10px 15px;font-weight:750;white-space:nowrap;background:#fff;color:#355447;border:1px solid #dbe6de;box-shadow:0 2px 7px #153a2810}
+#adminPanel .tabs button.active{background:#205e49!important;color:#fff!important;border-color:#205e49!important;box-shadow:0 5px 13px #1d5e4933}
+#adminPanel section[id$="View"]>h3{font-size:21px;color:#193c30;margin:10px 0}
+#adminPanel .director-subtitle{display:block;font-size:13px;font-weight:500;color:#698174;margin-top:4px}
+#adminPanel #refreshOrders,#adminPanel #refreshAdminHistory{border-radius:11px;margin:4px 0 18px;padding:10px 15px;background:#e8f2eb;color:#20553e;font-weight:750}
+#adminPanel #adminOrders,#adminPanel #adminHistoryOrders{display:grid;gap:16px}
+#adminPanel #adminOrders>.order,#adminPanel #adminHistoryOrders>.order{margin:0;padding:20px;border:1px solid #dfe9e1;border-radius:18px;background:#fff;box-shadow:0 5px 18px #173d2a0b}
+#adminPanel #adminOrders>.order h3,#adminPanel #adminHistoryOrders>.order h3{font-size:19px;line-height:1.4;margin:0 0 14px;padding-bottom:12px;border-bottom:1px solid #edf1ed;color:#1c4b39}
+#adminPanel #adminOrders>.order>p,#adminPanel #adminHistoryOrders>.order>p{margin:6px 0;color:#44574d;overflow-wrap:anywhere}
+#adminPanel .director-order-items{list-style:none;padding:0;margin:15px 0;display:grid;gap:8px}
+#adminPanel .director-order-item{display:grid;grid-template-columns:68px minmax(0,1fr);align-items:center;column-gap:12px;row-gap:3px;min-height:86px;padding:9px 12px;background:#f7faf7;border:1px solid #edf2ed;border-radius:13px;min-width:0}
+#adminPanel .director-order-thumb{grid-column:1;grid-row:1 / span 2;display:grid;place-items:center;flex:0 0 68px;width:68px;height:68px;border-radius:10px;background:white;border:1px solid #e2eae4;overflow:hidden;font-size:24px}
+#adminPanel .director-order-item{position:relative;isolation:isolate}
+#adminPanel .director-order-item>.director-order-thumb{grid-column:1!important;grid-row:1/span 2!important}
+#adminPanel .director-order-item>.director-order-name{grid-column:2!important;grid-row:1!important}
+#adminPanel .director-order-item>.director-order-quantity{grid-column:2!important;grid-row:2!important}
+#adminPanel .director-order-item>:not(.director-order-thumb):not(.director-order-name):not(.director-order-quantity){display:none!important}
+#adminPanel .director-order-item>.director-order-name img,#adminPanel .director-order-item>.director-order-quantity img{display:none!important}
+#adminPanel .director-order-item>.director-order-name::before,#adminPanel .director-order-item>.director-order-name::after{content:none!important;display:none!important}
+#adminPanel .director-order-thumb img{display:block;width:100%;height:100%;object-fit:contain;padding:4px}#adminPanel .director-order-no-image{font-size:10px;line-height:1.2;text-align:center;color:#738075;padding:5px}
+#adminPanel .director-order-name{grid-column:2;grid-row:1;font-size:14px;line-height:1.35;font-weight:750;color:#273d31;min-width:0;width:100%;white-space:normal;overflow-wrap:break-word;word-break:normal}
+#adminPanel .director-order-quantity{grid-column:2;grid-row:2;font-size:13px;font-weight:700;color:#41644f;text-align:left;white-space:normal;min-width:0}
+#adminPanel .order select,#adminPanel .order button{min-height:42px;border-radius:10px}
+#adminPanel .admin-product{border-radius:15px!important;border:1px solid #e0e9e2!important;background:#fff!important;box-shadow:0 3px 12px #183d2909}
+#adminPanel .admin-product-thumb{width:90px;height:90px;flex:0 0 90px;border-radius:13px}
+#adminPanel .admin-product-thumb img{padding:5px}
+#adminPanel .admin-product-heading{align-items:center;gap:13px}
+#adminPanel #adminProductSearch{min-height:47px;border-radius:12px;font-size:15px}
+@media(max-width:600px){#adminPanel{padding:13px!important;border-radius:18px!important}#adminPanel .director-intro{padding:18px}#adminPanel #adminOrders>.order,#adminPanel #adminHistoryOrders>.order{padding:14px}#adminPanel .director-order-item{grid-template-columns:60px minmax(0,1fr);column-gap:10px;padding:8px}#adminPanel .director-order-thumb{width:60px;height:60px;flex-basis:60px}#adminPanel .director-order-quantity{font-size:12px;max-width:none}#adminPanel .admin-product-thumb{width:78px;height:78px;flex-basis:78px}}
+
+/* Compact delivery details and visible white-neon budget outline; visual only */
+#shopSection>section.panel:first-child{padding:16px 18px 17px!important;margin-bottom:14px}
+#shopSection>section.panel:first-child h2{margin:0 0 13px!important;line-height:1.25}
+#shopSection>section.panel:first-child .field{margin:4px 0 8px!important}
+#shopSection>section.panel:first-child #phoneHint{margin:0 0 9px!important;line-height:1.3!important}
+#shopSection>section.panel:first-child #saveProfile{margin-top:2px!important}
+#shopSection>section.panel:first-child #profileMessage:empty{display:none}
+#shopSection>section.panel:first-child #profileMessage{margin:7px 0 0}
+#budgetIdeas{padding:15px!important}
+#budgetIdeas .budget-toggle{border:2px solid #E5C34B!important;outline:none;box-shadow:0 0 0 1px rgba(229,195,75,.3),0 0 7px 1px rgba(229,195,75,.22)!important}
+@media(max-width:600px){#shopSection>section.panel:first-child{padding:14px 15px 15px!important}#shopSection>section.panel:first-child h2{margin-bottom:11px!important}#budgetIdeas{padding:14px!important}}
+</style></head><body><header><div class="header-brand"><h1 class="shop-logo-title" aria-label="ShopInternat"><svg class="shop-logo" viewBox="0 0 370 78" role="img" aria-label="ShopInternat, cărucior de cumpărături și săgeată"><g fill="none" stroke="#d6f3c6" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h13l9 29h34l9-25H24"/><circle cx="33" cy="59" r="3" fill="#d6f3c6"/><circle cx="57" cy="59" r="3" fill="#d6f3c6"/><path d="M4 34h12M7 42h11"/></g><text x="76" y="48" font-family="Arial, sans-serif" font-size="37" font-style="italic" font-weight="800" letter-spacing="-1.5" fill="#ffffff">Shop<tspan fill="#d6f3c6">Internat</tspan></text><path d="M111 64Q218 74 343 61" stroke="#d6f3c6" stroke-width="3.5" stroke-linecap="round" fill="none"/><path d="M333 55l12 6-10 9" stroke="#d6f3c6" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/></svg></h1><p>Magazinul colegilor din căminul Nr 1</p></div><div id="homeHeaderActions" class="header-actions"><button id="headerHowBtn" type="button">📖 Cum funcționează aplicația</button><button id="headerSuggestBtn" type="button">💡 Propune un produs</button><button id="headerSubscriptionBtn" type="button">💳 Abonamentul meu</button></div></header><div id="floatingNav" class="floating-nav"><button id="menuButton" class="hamburger" aria-label="Deschide meniul">☰</button><button id="howItWorksBtn" type="button" aria-label="Cum funcționează site-ul">? <span>Cum funcționează</span></button></div><div id="overlay" class="overlay hidden"></div><aside id="drawer" class="drawer hidden"><button id="closeMenu" class="close">✕ Închide</button><h2>☰ Meniu</h2><button id="menuShop">▦ Magazin</button><button id="menuDirector">◇ Director</button><button id="menuHistory">◷ Istoric comenzi</button><button id="menuLoyalty">🎁 Client fidel</button><button id="menuReferral">👥 Invită un prieten</button><button id="menuHelp">◌ Asistență clienți</button><button id="menuLogout" class="hidden">↪ Deconectează-te</button><section id="helpBox" class="support hidden"><h3>Ai întâmpinat o problemă?</h3><p>Suntem aici să te ajutăm!</p><p>📞 <a href="tel:+37360965556">060 96 555 6</a></p><p><a href="sms:+37360965556">✉️ Trimite SMS</a></p><p><a href="https://wa.me/37360965556" target="_blank" rel="noopener">💬 Scrie pe WhatsApp</a></p></section></aside><main>
+<div id="homeLinellaBanner" class="linella-price-banner" role="note"><span class="linella-price-icon" aria-hidden="true">✓</span><strong>TOATE PREȚURILE ORIGINALE DIN LINELLA</strong></div>
+<div id="homeOrderSchedule" class="notice"><b>Program comenzi:</b> <span id="scheduleText">Se încarcă...</span><br>Comenzi până la <b>20:40</b>. Distribuire <b>21:00–21:30</b>.<br>Maximum o comandă activă pe zi.</div>
+<section id="authPanel" class="panel"><h2 id="authTitle">🔑 Intră în cont</h2><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:13px 0 17px"><button id="authLoginTab" type="button" style="font-size:14px">🔑 Intră în cont</button><button id="authSignupTab" type="button" style="font-size:14px;background:#e7f1eb;color:#176b49">✨ Creează cont</button></div><input id="email" class="field" type="email" placeholder="Email / Gmail"><input id="password" class="field" type="password" placeholder="Parolă"><span id="loginPasswordError" class="login-error-text hidden" role="alert">❌ Parolă greșită. Încearcă din nou.</span><small id="authPasswordHint" style="display:block;margin:-5px 0 12px;color:#777;font-size:11px;line-height:1.4">Introdu parola contului ShopInternat. Minimum 6 caractere.</small><button id="loginBtn" style="width:100%">Intră</button> <button id="signupBtn" class="hidden" style="width:100%">Creează cont</button><button id="forgotPasswordBtn" type="button" style="display:block;margin:10px 0;background:transparent;color:#176b49;padding:5px 0;text-decoration:underline;font-size:14px">Ai uitat parola?</button><p id="authMessage"></p><div class="auth-help-note" style="margin-top:16px;line-height:1.55"><p>🆕 <b>Folosești Gmail-ul pentru prima dată pe acest site?</b> Apasă pe „Creează cont”.</p><p>✅ <b>Ai deja cont pe acest site?</b> Apasă pe „Intră”.</p><p style="margin-bottom:8px">💬 <b>Ai probleme cu conectarea sau crearea contului?</b> Contactează administratorul și te ajutăm!</p><div style="display:flex;flex-wrap:wrap;gap:10px"><a href="https://wa.me/37360965556" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:10px 14px;border-radius:9px;background:#168a4a;color:white;text-decoration:none;font-weight:700">💬 WhatsApp</a><a href="sms:+37360965556" style="display:inline-block;padding:10px 14px;border-radius:9px;background:#245b9c;color:white;text-decoration:none;font-weight:700">✉️ Trimite SMS</a></div></div></section>
+<section id="shopSection" class="hidden"><section class="panel"><h2>Date pentru livrare</h2><input id="phone" class="field" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="Număr de telefon" aria-describedby="phoneHint"><small id="phoneHint" aria-live="polite" style="display:block;margin:-5px 0 12px;color:#777;font-size:11px;line-height:1.4">Introdu exact 9 cifre.</small><input id="room" class="field" placeholder="Numărul camerei"><button id="saveProfile">Salvează datele</button><p id="profileMessage"></p></section><section id="trackingSection" class="panel hidden"><h2>◎ Urmărește comanda</h2><div id="tracking"></div><button id="refreshTracking">Actualizează stadiul</button></section><section class="panel" id="budgetIdeas"><button type="button" id="budgetToggle" class="budget-toggle" aria-expanded="false" aria-controls="budgetContent">🤔 Nu te poți decide? <span class="budget-chevron">⌄</span></button><div id="budgetContent" class="budget-content" hidden><p>Alege bugetul și descoperă combinații de produse care merg bine împreună.</p><label for="budgetSlider">Buget: <strong id="budgetAmount">100 MDL</strong></label><input id="budgetSlider" type="range" min="10" max="500" step="10" value="100" style="width:100%;accent-color:#176b49"><div style="display:flex;justify-content:space-between;font-size:12px;color:#64748b"><span>10 MDL</span><span>500 MDL</span></div><div id="budgetCombos" class="budget-combos" aria-live="polite"></div></div></section><h2>Produse</h2><input id="search" class="field" placeholder="🔎 Caută un produs..."><div class="category-catalog"><div class="category-catalog-heading">🛍️ Alege categoria <span>Glisează pentru mai multe →</span></div><nav id="categories" class="categories" aria-label="Categorii de produse"></nav></div><div id="products" class="products"></div><section class="panel"><h2>▧ Coșul meu</h2><div id="cartItems"></div><div id="cartSuggestions" class="cart-suggestions" aria-live="polite"></div><h2 id="total">Total: 0 MDL</h2><div id="rewardCartPanel"><label for="rewardChoice"><strong>Reducere disponibilă</strong></label><select id="rewardChoice" class="field"><option value="auto">Automat — cea mai bună reducere</option><option value="none">Fără reducere</option></select><p id="rewardBreakdown">Reducerile sunt calculate automat înainte de comandă.</p></div><fieldset class="payment-choice"><legend><strong>Metodă de plată</strong></legend><label><input type="radio" name="shopPaymentMethod" value="mia" checked> 💳 Transfer MIA</label><label><input type="radio" name="shopPaymentMethod" value="cash"> 💵 Cash înainte de comandă</label><div id="mainCashInfo" hidden><small style="display:block;margin:6px 0;color:#775629">Cash: sună sau trimite SMS la <a href="tel:+37360965556">+373 60 965 556</a>. Ne întâlnim, achiți înainte și apoi confirmăm comanda. Pregătește suma exactă; nu promitem rest.</small><p><a href="tel:+37360965556">📞 Sună</a> · <a href="sms:+37360965556?body=Buna%21%20Vreau%20sa%20platesc%20cash%20pentru%20comanda%20ShopInternat.%20Unde%20ne%20intalnim%3F">✉️ Trimite SMS</a></p></div><p id="paymentChoiceInfo">Transferă suma prin MIA la +373 60 965 556 înainte de trimiterea comenzii.</p></fieldset><button id="checkoutBtn">Am achitat prin MIA — trimite cererea</button><p id="checkoutMessage"></p><small>Transferă suma totală prin MIA înainte de trimiterea cererii. Directorul verifică plata și confirmă comanda.</small></section></section>
+<section id="historySection" class="panel hidden"><h2>◷ Istoric comenzi</h2><p>Comenzile livrate și cele anulate după ora 21:30.</p><button id="refreshHistory">Actualizează istoricul</button> <button id="backToShop">Înapoi la magazin</button><div id="historyList"></div></section>
+<section id="loyaltySection" class="panel hidden"><h2>🎁 Client fidel</h2><p>La fiecare 5 comenzi livrate și cu plata confirmată vei putea primi o reducere de 10 MDL.</p><p id="loyaltyProgress">Se încarcă progresul...</p><p>Bonusurile sunt acordate automat după livrare și confirmarea plății și pot fi folosite la următoarea comandă.</p><button id="loyaltyBack">Înapoi la magazin</button></section><section id="referralSection" class="panel hidden"><h2>👥 Invită un prieten</h2><p>Tu și prietenul invitat veți primi fiecare câte 5 MDL după prima lui comandă eligibilă, achitată și livrată.</p><p>Codul tău: <strong id="myReferralCode">Se încarcă...</strong></p><label>Ai un cod de invitație? Introdu-l înainte de prima comandă: <input id="inviteCode" class="field" placeholder="Codul prietenului" maxlength="16"></label><button id="acceptInviteCode">Aplică codul</button><p id="referralMessage"></p><button id="shareShopLink">📋 Copiază linkul ShopInternat</button> <button id="referralBack">Înapoi la magazin</button></section><section id="adminPanel" class="panel hidden"><div class="director-intro"><div><span class="director-eyebrow">SHOPINTERNAT · ADMINISTRARE</span><h2>Panou director</h2><p>Comenzile, istoricul și produsele — toate într-un singur loc.</p></div><span class="director-icon" aria-hidden="true">▦</span></div><nav class="tabs"><button id="ordersTab" class="active">▤ Comenzi</button><button id="adminHistoryTab">◷ Istoricul comenzilor</button><button id="productsTab">✎ Editare produse</button><button id="daysTab">▦ Editare zile</button></nav><section id="ordersView"><h3>Comenzi primite <small class="director-subtitle">Ultimele 24 de ore</small></h3><button id="refreshOrders">Actualizează comenzile</button><div id="adminOrders"></div></section><section id="adminHistoryView" class="hidden"><h3>Istoricul comenzilor</h3><p class="admin-help">Comenzile plasate cu cel puțin 24 de ore în urmă sunt păstrate aici, indiferent de statut.</p><button id="refreshAdminHistory">Actualizează istoricul</button><div id="adminHistoryOrders"></div></section><section id="productsView" class="hidden"><h3>✏️ Editare produse</h3><p class="admin-help">Caută un produs, modifică datele și apasă „Salvează” doar la produsul respectiv.</p><input id="adminProductSearch" class="field" type="search" placeholder="🔎 Caută produsul după nume sau categorie..." aria-label="Caută produsul"><p id="adminProductCount" class="admin-product-count"></p><div id="adminProducts"></div></section><section id="daysView" class="hidden"><h3>Zile de distribuire</h3><div id="daysList"></div><button id="saveDays">Salvează zilele</button><p id="daysMessage"></p></section></section></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script><script src="./supabase-config.js"></script><script>
+const $=id=>document.getElementById(id),show=(id,b)=>$(id).classList.toggle("hidden",!b),msg=(id,s)=>$(id).textContent=s;
+let products=[],cart={},user=null,profile=null,admin=false,mode="shop",category="Toate";const images={"2":1,"3":2,"4":3,"5":15,"6":16,"7":17,"8":18,"9":19,"10":21,"11":22,"12":23,"14":24,"15":27,"16":26,"17":25,"18":28,"20":30,"21":29,"22":32,"23":37,"24":38,"25":39,"26":40,"27":40,"28":41,"29":42,"30":43,"31":44,"32":45,"33":46,"34":47,"35":48,"36":49,"37":50,"38":51,"39":52,"40":53,"41":54,"42":55,"43":56,"44":57,"45":58,"46":4,"47":5,"48":7,"49":8,"50":9,"51":12,"52":11,"53":10,"54":13,"55":14,"56":33,"57":34,"58":35,"59":36,"60":59,"61":60,"62":61,"63":62,"64":63,"65":64,"66":65,"67":66,"68":67,"69":68,"70":69,"71":70,"72":71,"73":73,"74":72,"75":74,"76":75,"77":76,"78":77,"79":78,"80":79,"81":80,"82":81,"83":82,"84":83,"85":84,"86":85,"87":86,"88":87},days=["Luni","Marți","Miercuri","Joi","Vineri","Sâmbătă","Duminică"];
+const cash=n=>Number(n).toFixed(2)+" MDL",fruit=p=>p.unit==="kg",localDate=d=>new Intl.DateTimeFormat("ro-MD",{timeZone:"Europe/Chisinau",day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit",hour12:false}).format(new Date(d));
+function afterCutoff(d){const a=new Date(d),parts=Object.fromEntries(new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Chisinau",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date()).map(x=>[x.type,x.value]));const b=Object.fromEntries(new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Chisinau",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",hour12:false}).formatToParts(a).map(x=>[x.type,x.value]));return [parts.year,parts.month,parts.day].join("-")>[b.year,b.month,b.day].join("-")||([parts.year,parts.month,parts.day].join("-")===[b.year,b.month,b.day].join("-")&&(Number(parts.hour)>21||(Number(parts.hour)===21&&Number(parts.minute)>=30)))}
+function menu(b){show("drawer",b);show("overlay",b);if(b){supabaseClient.auth.getUser().then(({data})=>show("menuLogout",!!data?.user)).catch(()=>show("menuLogout",!!user))}}
+
+$("headerHowBtn").onclick=()=>$("howItWorksBtn").click();
+$("headerSuggestBtn").onclick=()=>{const name=prompt("Ce produs ai vrea să găsești în ShopInternat?");if(name===null)return;const value=name.trim();if(!value)return alert("Scrie numele produsului.");if(!user)return alert("Conectează-te înainte să propui un produs.");(async()=>{const {error}=await supabaseClient.from("product_suggestions").insert({product_name:value,user_id:user.id});alert(error?"Propunerea nu a putut fi trimisă. Încearcă din nou.":"Mulțumim! Propunerea a fost trimisă.")})()};
+async function notifySubscriptionByEmail(){
+ try{
+  const {data:{session}}=await supabaseClient.auth.getSession();
+  if(!session?.access_token)throw new Error("Sesiune indisponibilă");
+  const response=await fetch("/api/notify-subscription",{method:"POST",headers:{"Authorization":"Bearer "+session.access_token}});
+  if(!response.ok)throw new Error("HTTP "+response.status);
+  return true;
+ }catch(error){
+  console.error("Notificarea abonamentului nu a fost trimisă",error);
+  return false;
+ }
 }
-const cart = readCart();
-function saveCart() { try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch {} }
-function changeQuantity(id, delta) {
-  const next = Math.max(0, Math.min(999, (cart[id] || 0) + delta));
-  if (!next) delete cart[id]; else cart[id] = next;
-  saveCart(); renderCart();
-}
-const productsEl = document.getElementById("products");
-const cartEl = document.getElementById("cartItems");
+$("headerSubscriptionBtn").onclick=async()=>{
+ if(!user){alert("Conectează-te pentru a vedea abonamentul tău.");return}
+ document.getElementById("subscriptionQuickInfo")?.remove();
+ const layer=document.createElement("div");layer.id="subscriptionQuickInfo";layer.style.cssText="position:fixed;inset:0;z-index:10000;background:#0009;display:flex;align-items:center;justify-content:center;padding:15px";
+ const card=document.createElement("section");card.style.cssText="background:#fff;color:#28372f;border-radius:16px;padding:21px;width:min(100%,420px);max-height:88vh;overflow:auto;box-shadow:0 12px 35px #0003";
+ const title=document.createElement("h2");title.textContent="💳 Abonamentul meu";const info=document.createElement("div");info.style.cssText="line-height:1.6;margin:12px 0";info.textContent="Se încarcă abonamentul...";const actions=document.createElement("div");actions.style.cssText="display:grid;gap:9px";const close=document.createElement("button");close.textContent="Închide";close.style.cssText="width:100%;margin-top:13px;background:#e8eeea;color:#274332";close.onclick=()=>layer.remove();const payment=document.createElement("div");payment.style.cssText="background:#f1f6f2;border:1px solid #d5e4d8;border-radius:12px;padding:12px;margin:12px 0";const paymentTitle=document.createElement("strong");paymentTitle.textContent="💳 Cum plătești abonamentul?";const paymentNumber=document.createElement("div");paymentNumber.style.cssText="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:9px 0";const number=document.createElement("strong");number.textContent="060 965 556";number.style.cssText="font-size:19px;letter-spacing:.5px";const copy=document.createElement("button");copy.textContent="📋 Copiază";copy.style.cssText="padding:8px 12px;font-size:13px";copy.onclick=async()=>{try{await navigator.clipboard.writeText("060965556");copy.textContent="✓ Copiat!";setTimeout(()=>copy.textContent="📋 Copiază",2000)}catch(e){const temp=document.createElement("input");temp.value="060965556";document.body.append(temp);temp.select();document.execCommand("copy");temp.remove();copy.textContent="✓ Copiat!"}};paymentNumber.append(number,copy);const how=document.createElement("p");how.style.cssText="font-size:13px;line-height:1.55;margin:5px 0 0";how.textContent="1. Copiază numărul.  2. Intră în aplicația băncii → MIA și trimite suma abonamentului.  3. Revino aici, alege abonamentul și trimite cererea.";const cash=document.createElement("div");cash.style.cssText="border-top:1px solid #d5e4d8;margin-top:11px;padding-top:10px";const cashTitle=document.createElement("strong");cashTitle.textContent="💵 Preferi numerar (cash)?";const cashText=document.createElement("p");cashText.textContent="Sună sau scrie directorului la 060 965 556 ca să stabilești plata cash.";cashText.style.cssText="font-size:13px;line-height:1.5;margin:6px 0";const call=document.createElement("a");call.href="tel:+37360965556";call.textContent="📞 Sună";call.style.cssText="display:inline-block;padding:8px 12px;background:#315c46;color:white;border-radius:9px;text-decoration:none;margin-right:8px";const message=document.createElement("a");message.href="https://wa.me/37360965556";message.target="_blank";message.rel="noopener noreferrer";message.textContent="💬 Scrie";message.style.cssText="display:inline-block;padding:8px 12px;background:#e2ece5;color:#315c46;border-radius:9px;text-decoration:none";cash.append(cashTitle,cashText,call,message);payment.append(paymentTitle,paymentNumber,how,cash);card.append(title,info,payment,actions,close);layer.append(card);layer.onclick=e=>{if(e.target===layer)layer.remove()};document.body.append(layer);
+ const format=d=>new Intl.DateTimeFormat("ro-MD",{timeZone:"Europe/Chisinau",day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"}).format(new Date(d));
+ async function refresh(){actions.replaceChildren();info.textContent="Se verifică abonamentul...";const {data,error}=await supabaseClient.from("shop_subscriptions").select("id,amount,status,requested_at,reviewed_at,starts_at,expires_at,flex_dates").eq("user_id",user.id).order("requested_at",{ascending:false}).limit(10);if(error){info.textContent="Nu am putut încărca abonamentul: "+error.message;return}const list=data||[],latest=list[0];const active=list.find(s=>s.status==="approved"&&s.expires_at&&new Date(s.expires_at)>new Date());const pending=list.find(s=>s.status==="pending");const lines=[];if(active)lines.push("✅ Abonament activ: "+active.amount+" MDL","Activat: "+(active.starts_at?format(active.starts_at):"—"),"Expiră: "+format(active.expires_at));else if(pending)lines.push("⏳ Cerere în așteptare — directorul verifică plata.","Tip abonament: "+pending.amount+" MDL","Cerere trimisă: "+format(pending.requested_at));else if(latest?.status==="rejected")lines.push("❌ Ultima cerere a fost respinsă.","Trimisă: "+format(latest.requested_at),"Poți solicita un abonament nou, dacă este permis.");else lines.push("Nu ai un abonament activ.");if(latest&&latest!==active&&latest!==pending)lines.push("Ultima cerere: "+latest.amount+" MDL — "+(latest.status==="approved"?"aprobată":latest.status==="rejected"?"respinsă":"în așteptare")+" ("+format(latest.requested_at)+")");if((active||pending)?.flex_dates?.length)lines.push("📅 Zile Flex: "+(active||pending).flex_dates.map(x=>x.split("-").reverse().join(".")).join(", "));info.textContent=lines.join("\n");info.style.whiteSpace="pre-line";if(active||pending)return;const makePlanCard=(name,price,detail,badge,featured=false)=>{const card=document.createElement("div");card.style.cssText="padding:15px;margin:11px 0;border-radius:15px;border:"+(featured?"2px solid #238457":"1px solid #e0eae3")+";background:"+(featured?"#f5fcf7":"#f6f8f7");const top=document.createElement("div");top.style.cssText="display:flex;align-items:center;justify-content:space-between;gap:8px";const title=document.createElement("strong");title.textContent=name;top.append(title);if(badge){const tag=document.createElement("span");tag.textContent=badge;tag.style.cssText="background:#e0f3e6;color:#176b49;padding:5px 8px;border-radius:20px;font-size:11px;font-weight:bold";top.append(tag)}card.append(top);const priceLine=document.createElement("div");priceLine.style.cssText="margin:11px 0 4px;color:#176b49;font-size:27px;font-weight:800";priceLine.textContent=price;card.append(priceLine);const detailLine=document.createElement("div");detailLine.textContent=detail;detailLine.style.cssText="color:#56645c;font-size:13px;margin-bottom:11px";card.append(detailLine);actions.append(card);return card};
+ const one=makePlanCard("Doar pentru azi","30 MDL","1 zi de comenzi","");
+ const week=makePlanCard("Săptămâna completă","14,29 MDL / zi","7 zile • Total de plată: 100 MDL","Cel mai avantajos",true);
+ for(const [amount,card,label] of [[30,one,"Alege 1 zi"],[100,week,"Alege 7 zile"]]){const btn=document.createElement("button");btn.textContent=label;btn.style.cssText="width:100%;background:#315c46;color:#fff";btn.onclick=async()=>{const local=new Date(new Date().toLocaleString("en-US",{timeZone:"Europe/Chisinau"}));if(local.getHours()>20||(local.getHours()===20&&local.getMinutes()>=40)){alert("Cererile de abonament se primesc până la 20:40 (ora Moldovei). Revino mâine.");return}if(!confirm("Ai achitat "+amount+" MDL prin MIA? Directorul va verifica plata."))return;btn.disabled=true;const {error:requestError}=await supabaseClient.rpc("request_shop_subscription",{p_amount:amount});btn.disabled=false;if(requestError){alert("Cererea nu a fost trimisă: "+requestError.message);return}const notified=await notifySubscriptionByEmail();alert(notified?"✅ Cerere trimisă! Directorul va verifica plata și va aproba abonamentul.":"✅ Cererea a fost salvată, dar notificarea pe email nu a putut fi trimisă. Directorul o poate vedea în panou.");await refresh()};card.append(btn)}
+ const flexCard=makePlanCard("Flex 3 zile","16,67 MDL / zi","Alegi 3 zile • Total de plată: 50 MDL","Flexibil");
+ const flexButton=document.createElement("button");flexButton.textContent="Alege 3 zile";flexButton.style.cssText="width:100%;background:#315c46;color:#fff";flexCard.append(flexButton);
+ const flex=document.createElement("div");flex.style.cssText="display:none;margin-top:12px;padding:13px;border:1px solid #a9cdb7;border-radius:12px;background:#fff";
+ flexButton.onclick=()=>{const opened=flex.style.display!=="none";flex.style.display=opened?"none":"block";flexButton.setAttribute("aria-expanded",String(!opened))};flexButton.setAttribute("aria-expanded","false");
+ const flexTitle=document.createElement("strong");flexTitle.textContent="Alege cele 3 zile — total 50 MDL";flex.append(flexTitle);
+ const flexHint=document.createElement("p");flexHint.textContent="Alege orice 3 date viitoare, chiar și din săptămâni diferite. Sâmbăta nu este disponibilă. Directorul aprobă cererea.";flexHint.style.cssText="font-size:13px;margin:7px 0";flex.append(flexHint);
+ const chosen=new Set(),nowLocal=new Date(new Date().toLocaleString("en-US",{timeZone:"Europe/Chisinau"}));const todayKey=[nowLocal.getFullYear(),String(nowLocal.getMonth()+1).padStart(2,"0"),String(nowLocal.getDate()).padStart(2,"0")].join("-");let year=nowLocal.getFullYear(),month=nowLocal.getMonth();
+ const nav=document.createElement("div");nav.style.cssText="display:flex;justify-content:space-between;align-items:center;margin:12px 0";const prev=document.createElement("button");prev.textContent="‹";prev.type="button";const title=document.createElement("strong");const next=document.createElement("button");next.textContent="›";next.type="button";nav.append(prev,title,next);flex.append(nav);
+ const grid=document.createElement("div");grid.style.cssText="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px";flex.append(grid);const selection=document.createElement("p");selection.style.cssText="font-size:13px;min-height:35px";flex.append(selection);
+ const sendFlex=document.createElement("button");sendFlex.textContent="Trimite cererea Flex — 50 MDL";sendFlex.style.width="100%";sendFlex.disabled=true;flex.append(sendFlex);
+ const render=()=>{grid.replaceChildren();title.textContent=new Intl.DateTimeFormat("ro-RO",{month:"long",year:"numeric"}).format(new Date(year,month,1));prev.disabled=year===nowLocal.getFullYear()&&month===nowLocal.getMonth();for(const name of ["Lu","Ma","Mi","Jo","Vi","Sâ","Du"]){const h=document.createElement("span");h.textContent=name;h.style.cssText="text-align:center;font-size:11px;font-weight:bold";grid.append(h)}for(let i=0;i<(new Date(year,month,1).getDay()+6)%7;i++)grid.append(document.createElement("span"));for(let d=1;d<=new Date(year,month+1,0).getDate();d++){const date=new Date(year,month,d),key=[year,String(month+1).padStart(2,"0"),String(d).padStart(2,"0")].join("-"),btn=document.createElement("button");btn.type="button";btn.textContent=d;btn.disabled=key<todayKey||date.getDay()===6;btn.style.cssText="padding:9px 0;min-width:0;border-radius:8px;background:"+(chosen.has(key)?"#176b4a":"#eef2ef")+";color:"+(chosen.has(key)?"white":"#25382d")+";opacity:"+(btn.disabled?".35":"1");btn.onclick=()=>{if(chosen.has(key))chosen.delete(key);else if(chosen.size<3)chosen.add(key);render()};grid.append(btn)}selection.textContent="Selectate "+chosen.size+"/3: "+[...chosen].sort().map(x=>x.split("-").reverse().join(".")).join(", ");sendFlex.disabled=chosen.size!==3};
+ prev.onclick=()=>{if(month===0){month=11;year--}else month--;render()};next.onclick=()=>{if(month===11){month=0;year++}else month++;render()};render();
+ sendFlex.onclick=async()=>{if(chosen.size!==3)return;if(!confirm("Ai achitat 50 MDL prin MIA pentru datele alese? Directorul va verifica plata."))return;sendFlex.disabled=true;const {error:requestError}=await supabaseClient.rpc("request_shop_flex_dates",{p_dates:[...chosen].sort()});if(requestError){alert("Cererea nu a fost trimisă: "+requestError.message);sendFlex.disabled=false;return}const notified=await notifySubscriptionByEmail();alert(notified?"✅ Cerere Flex trimisă! Așteaptă aprobarea directorului.":"✅ Cererea Flex a fost salvată, dar notificarea pe email nu a putut fi trimisă. Directorul o poate vedea în panou.");await refresh()}
+ flexCard.append(flex);
 
-function renderProducts() {
-  const q = document.getElementById("search").value
-    .toLowerCase().trim();
+ }
+ await refresh()
+};
+$("howItWorksBtn").onclick=()=>{
+ document.getElementById("howItWorksOverlay")?.remove();
+ const overlay=document.createElement("div");overlay.id="howItWorksOverlay";overlay.setAttribute("role","dialog");overlay.setAttribute("aria-modal","true");overlay.setAttribute("aria-label","Cum funcționează aplicația");overlay.style.cssText="position:fixed;inset:0;z-index:10000;background:#0009;display:flex;align-items:center;justify-content:center;padding:15px";
+ const panel=document.createElement("section");panel.style.cssText="background:#fff;color:#29332e;border-radius:17px;padding:22px;max-width:440px;width:100%;max-height:88vh;overflow-y:auto;box-shadow:0 15px 45px #0003";
+ const title=document.createElement("h2");title.textContent="📖 Cum funcționează aplicația?";title.style.marginTop="0";const subtitle=document.createElement("p");subtitle.textContent="Totul în 4 pași simpli 👇";subtitle.style.color="#58645e";panel.append(title,subtitle);
+ const steps=[["📱 Salvează datele","Scrie telefonul (9 cifre) și camera. Apasă «Salvează datele»."],["💳 Activează abonamentul","Apasă «Abonamentul meu». Plătește prin MIA și trimite cererea de abonament până la 20:40. Așteaptă aprobarea."],["🛒 Alege produsele","Adaugă ce vrei în coș până la 20:40. Plătește prin MIA și apasă «Trimite cererea»."],["📦 Primește comanda","Urmărește comanda pe site. Livrare: 21:00–21:30."]];
+ for(const [heading,description] of steps){const item=document.createElement("div");item.style.cssText="padding:12px 13px;margin:9px 0;background:#f4f8f5;border:1px solid #e1eae3;border-radius:12px";const h=document.createElement("strong");h.textContent=heading;h.style.cssText="display:block;color:#315c46;margin-bottom:4px;font-size:15px";const p=document.createElement("p");p.textContent=description;p.style.cssText="margin:0;font-size:13px;line-height:1.45";item.append(h,p);panel.append(item)}
+ const close=document.createElement("button");close.textContent="Am înțeles";close.style.cssText="width:100%;margin-top:16px";close.onclick=()=>overlay.remove();panel.append(close);overlay.append(panel);overlay.onclick=e=>{if(e.target===overlay)overlay.remove()};document.body.append(overlay);close.focus({preventScroll:true})
+};
+(function(){const nav=$("floatingNav");let ticking=false;function update(){const max=document.documentElement.scrollHeight-innerHeight;nav.classList.toggle("at-end",max>0&&scrollY>=max-30);ticking=false}addEventListener("scroll",()=>{if(!ticking){requestAnimationFrame(update);ticking=true}},{passive:true});update()})();
+$("menuButton").onclick=()=>menu(true);$("closeMenu").onclick=$("overlay").onclick=()=>menu(false);$("menuHelp").onclick=()=>show("helpBox",$("helpBox").classList.contains("hidden"));
+async function navigate(m){mode=m;menu(false);await session()}$("menuShop").onclick=()=>navigate("shop");$("menuDirector").onclick=()=>navigate("admin");$("menuHistory").onclick=()=>navigate("history");$("menuLoyalty").onclick=()=>navigate("loyalty");$("menuReferral").onclick=()=>navigate("referral");$("loyaltyBack").onclick=()=>navigate("shop");$("referralBack").onclick=()=>navigate("shop");$("shareShopLink").onclick=async()=>{try{await navigator.clipboard.writeText("https://shopinternat.vercel.app/");alert("Linkul magazinului a fost copiat.")}catch(e){prompt("Copiază linkul:", "https://shopinternat.vercel.app/")}};async function loadLoyaltyProgress(){const el=$("loyaltyProgress");if(!user){el.textContent="Conectează-te pentru a vedea progresul.";return}const {data,error}=await supabaseClient.from("orders").select("id").eq("user_id",user.id).eq("status","delivered").eq("payment_status","approved");if(error){el.textContent="Nu am putut încărca comenzile: "+error.message;return}const count=(data||[]).length;el.textContent="Comenzi eligibile în istoric: "+count+" · Progres orientativ: "+(count%5)+"/5. Bonusurile se acordă automat după fiecare grup de 5 comenzi eligibile."}$("backToShop").onclick=()=>navigate("shop");$("menuLogout").onclick=async()=>{await supabaseClient.auth.signOut();await navigate("shop")};
+async function schedule(){const {data,error}=await supabaseClient.from("shop_schedule").select("weekday,enabled").order("weekday");msg("scheduleText",error?"Program indisponibil":(data||[]).filter(x=>x.enabled).map(x=>days[x.weekday-1]).join(", ")||"Momentan închis");return data||[]}
+const visibleShopProduct=p=>p.is_available;
+function categories(){const all=["Toate",...new Set(products.filter(visibleShopProduct).map(x=>x.category||"Altele"))];$("categories").replaceChildren();all.forEach(c=>{const b=document.createElement("button");b.textContent=c;b.className=c===category?"active":"";b.onclick=()=>{category=c;categories();renderProducts()};$("categories").append(b)})}
+function shopProductImageUrl(p){if(!p)return null;const id=Number(p.id);const corrected={9:"foietaj_franzeluta_cascaval_80g.jpg",13:"franzela_extra_feliata_430g.jpg",17:"reeva_taitei_gaina.jpg",19:"bona_vita_inele_miere_250g.jpg",21:"o_pret_mic_bile_cacao_250g.jpg",56:"dimineata_biscuiti_170g.jpg",58:"bucuria_lapte_topit_270g.jpg"};if(corrected[id])return "/images/"+corrected[id];if(id===5)return "/images/pelmeni_o_pret_mic.jpg";if(id===15)return "/images/produs_025.jpg";if(id===17)return null;if(id===36)return "https://casamega.md/images/detailed/82/23464241.png";const n=images[id];return n?"/images/produs_"+String(n).padStart(3,"0")+".jpg":(p.image_url||null)}
+window.shopProductImageUrl=shopProductImageUrl;
+function renderProducts(){const el=$("products"),q=$("search").value.toLowerCase().trim();el.replaceChildren();for(const p of products.filter(x=>visibleShopProduct(x)&&(category==="Toate"||x.category===category)&&x.name.toLowerCase().includes(q))){const card=document.createElement("article");card.className="product";const imageUrl=shopProductImageUrl(p);const im=document.createElement("img");im.alt=p.name;im.loading="lazy";im.onerror=()=>{im.remove();const placeholder=document.createElement("div");placeholder.className="product-image-missing";placeholder.textContent="◇ Fotografie în curs de adăugare";card.prepend(placeholder)};if(imageUrl){im.src=imageUrl;card.append(im)}else{const placeholder=document.createElement("div");placeholder.className="product-image-missing";placeholder.textContent="◇ Fotografie în curs de adăugare";card.append(placeholder)}const h=document.createElement("h3");h.textContent=p.name;const price=document.createElement("p");price.className="price";price.textContent=cash(p.price)+" / "+(p.unit||"buc");card.append(h,price);let qtyInput;if(fruit(p)){qtyInput=document.createElement("input");qtyInput.type="number";qtyInput.min="50";qtyInput.max="10000";qtyInput.step="50";qtyInput.value="500";qtyInput.className="field";const estimate=document.createElement("p");const update=()=>estimate.textContent="Preț: "+cash(p.price*Number(qtyInput.value)/1000);qtyInput.oninput=update;update();card.append(qtyInput,estimate)}const b=document.createElement("button");b.textContent="Adaugă în coș";b.onclick=()=>{let qty=1;if(qtyInput){const g=Number(qtyInput.value);if(!Number.isInteger(g)||g<50||g>10000){alert("Alege între 50 și 10000 grame");return}qty=g/1000}cart[p.id]=Math.round(((cart[p.id]||0)+qty)*1000)/1000;renderCart()};card.append(b);el.append(card)}if(!el.childElementCount)el.textContent="Nu există produse disponibile."}
 
-  productsEl.replaceChildren();
-
-  const visible = products.filter(p =>
-    p.name.toLowerCase().includes(q)
-  );
-
-  if (!visible.length) {
-    productsEl.textContent = "Nu există produse disponibile.";
-    return;
+document.getElementById("budgetSlider")?.addEventListener("input",renderBudgetCombos);
+document.getElementById("budgetToggle")?.addEventListener("click",()=>{const btn=$("budgetToggle"),content=$("budgetContent"),open=btn.getAttribute("aria-expanded")==="true";btn.setAttribute("aria-expanded",String(!open));content.hidden=open;if(!open)renderBudgetCombos()});
+function renderBudgetCombos(){
+ const slider=$("budgetSlider"),root=$("budgetCombos");if(!slider||!root)return;
+ const budget=Number(slider.value);$("budgetAmount").textContent=budget+" MDL";root.replaceChildren();
+ const available=new Map(products.filter(p=>visibleShopProduct(p)&&Number(p.price)>0).map(p=>[Number(p.id),p]));
+ const comboQty=p=>fruit(p)?0.5:(p.unit==="kg"?0.2:1),comboPrice=p=>Number(p.price)*comboQty(p);
+ // Each idea has a deliberate food pairing: one item from each group, never two drinks.
+ const themes=[
+  {title:"🥛 Biscuiți și lapte",groups:[[56,57,58,59],[51,52,53]]},
+  {title:"🍓 Iaurt și ceva dulce",groups:[[47,48,49,50],[56,57,58,59]]},
+  {title:"🍌 Fructe cu iaurt",groups:[[45,42,43],[47,48,49,50]]},
+  {title:"🥣 Cereale cu lapte",groups:[[21,19,22,20,18],[51,52,53]]},
+  {title:"🥨 Snacks și apă",groups:[[67,69,72,73,74,70,62,63,65,71],[23,24,26,27]]},
+  {title:"🍕 Chipsuri și suc",groups:[[62,63,65,71,70,74],[28,29,30,35,36,38,39]]},
+  {title:"🥐 Croissant și iaurt",groups:[[8,6,7,9],[47,48,49,50]]},
+  {title:"🍪 Biscuiți și ceai",groups:[[56,57,58,59],[86]]},
+  {title:"🥪 Sandwich simplu",groups:[[12,13,14],[93,94]],optional:[[90,89]]},
+  {title:"🍜 Tăiței și apă",groups:[[15,16,17],[23,24,26]]},
+  {title:"🧀 Foitaj și chefir",groups:[[6,7,9],[46]]},
+  {title:"🍫 Gustare dulce cu apă",groups:[[2,3,4,57,58],[23,24,26]]},
+  {title:"🌻 Semințe și răcoritoare",groups:[[79,80,82,84,85],[28,29,30,35]]},
+  {title:"🥖 Pâine și icre",groups:[[12,13,14],[92]]},
+  {title:"🌭 Parizer cu pâine",groups:[[12,13,14],[93,94]],optional:[[90,91]]},
+  {title:"🥤 Crackers și suc",groups:[[67,68,69,70,71],[28,29,30,35,36]]}
+ ];
+ // Every theme has a compatible menu. Never mix meat into a sweet basket.
+ const sweets=[2,3,4,56,57,58,59],fruitIds=[42,43,44,45],dairy=[46,47,48,49,50,51,52,53],pastry=[6,7,8,9,10,11],cereal=[18,19,20,21,22],snacks=[60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85],water=[23,24,25,26,27],soft=[28,29,30,31,32,33,34,35,36,37,38,39,40,41],bread=[12,13,14],deli=[93,94],sauces=[89,90,91],noodles=[15,16,17];
+ const allowedExtras=[
+  [...sweets,...dairy,...fruitIds,...pastry], [...sweets,...dairy,...fruitIds,...pastry], [...fruitIds,...sweets,...dairy],
+  [...cereal,...dairy,...sweets,...fruitIds], [...snacks,...water], [...snacks,...soft],
+  [...pastry,...sweets,...dairy,...fruitIds], [...sweets,86,...pastry], [...bread,...deli,...sauces,92,...water],
+  [...noodles,...water,...snacks], [...pastry,...dairy,...sweets], [...sweets,...fruitIds,...water],
+  [...snacks,...soft], [...bread,92,...water], [...bread,...deli,...sauces,...water], [...snacks,...soft]
+ ];
+ const drinks=new Set([...water,...soft,46,51,52,53,86]);
+ const addVariety=(selected,themeIndex)=>{
+  const taken=new Set(selected.map(p=>Number(p.id)));
+  const allowed=new Set(allowedExtras[themeIndex]);
+  const limit=Math.min(18,Math.max(3,Math.ceil(budget/35)+1));
+  let total=selected.reduce((sum,p)=>sum+comboPrice(p),0);
+  const count=ids=>selected.filter(p=>ids.includes(Number(p.id))).length;
+  const pool=[...available.values()].filter(p=>allowed.has(Number(p.id)));
+  while(selected.length<limit){
+   const remaining=budget-total;
+   const eligible=pool.filter(p=>{
+    const id=Number(p.id);
+    if(taken.has(id)||comboPrice(p)>remaining+0.001)return false;
+    if(drinks.has(id)&&count([...drinks])>=1)return false;
+    if(deli.includes(id)&&count(deli)>=1)return false;
+    if(sauces.includes(id)&&(count(sauces)>=1||!selected.some(x=>bread.includes(Number(x.id)))))return false;
+    if(bread.includes(id)&&count(bread)>=1)return false;
+    if(cereal.includes(id)&&count(cereal)>=1)return false;
+    if(noodles.includes(id)&&count(noodles)>=1)return false;
+    if(fruitIds.includes(id)&&count(fruitIds)>=2)return false;
+    if(dairy.includes(id)&&count(dairy)>=2)return false;
+    return true;
+   });
+   if(!eligible.length)break;
+   const groups=[sweets,fruitIds,dairy,pastry,cereal,snacks,water,soft,bread,deli,sauces,noodles];
+   const score=p=>{
+    const id=Number(p.id),family=groups.find(g=>g.includes(id));
+    const novelty=family&&!selected.some(x=>family.includes(Number(x.id)))?65:0;
+    const priceFit=comboPrice(p)/Math.max(remaining,1)*55;
+    const variation=((id*13+themeIndex*17)%19)/10;
+    return novelty+priceFit+variation;
+   };
+   eligible.sort((a,b)=>score(b)-score(a));
+   const next=eligible[0];selected.push(next);taken.add(Number(next.id));total+=comboPrice(next);
   }
-
-  visible.forEach(p => {
-    const card = document.createElement("div");
-    card.className = "product";
-
-    if (p.image_url) {
-      const img = document.createElement("img");
-      img.src = p.image_url;
-      img.alt = p.name;
-      img.loading = "lazy";
-      img.style.cssText =
-        "width:100%;height:125px;object-fit:contain";
-      card.append(img);
-    }
-
-    const title = document.createElement("h3");
-    title.textContent = p.name;
-
-    const price = document.createElement("p");
-    price.className = "price";
-    price.textContent =
-      Number(p.price).toFixed(2) +
-      " MDL / " + (p.unit || "buc");
-
-    const btn = document.createElement("button");
-    btn.textContent = "Adaugă în coș";
-    btn.onclick = () => {
-      changeQuantity(String(p.id), 1);
-      document.getElementById("cartFeedback").textContent = "Produs adăugat în coș.";
-    };
-
-    card.append(title, price, btn);
-    productsEl.append(card);
-  });
-}
-
-function renderCart() {
-  cartEl.replaceChildren();
-  let total = 0;
-  let count = 0;
-
-  Object.keys(cart).forEach(id => {
-    const qty = cart[id];
-    if (qty <= 0) return;
-
-    const p = products.find(item => String(item.id) === id);
-    if (!p) return;
-
-    count += qty;
-    const subtotal = (Number(p.price) || 0) * qty;
-    total += subtotal;
-
-    const row = document.createElement("div");
-    row.className = "cart-row";
-
-    const name = document.createElement("span");
-    name.className = "cart-name";
-    name.textContent = p.name + " × " + qty;
-
-    const controls = document.createElement("span");
-    controls.className = "cart-controls";
-
-    const minus = document.createElement("button");
-    minus.textContent = "−";
-    minus.onclick = () => {
-      changeQuantity(id, -1);
-    };
-
-    const plus = document.createElement("button");
-    plus.textContent = "+";
-    plus.onclick = () => {
-      changeQuantity(id, 1);
-    };
-
-    const remove = document.createElement("button");
-    remove.textContent = "✕";
-    remove.className = "secondary";
-    remove.setAttribute("aria-label", "Elimină " + p.name);
-    remove.onclick = () => { delete cart[id]; saveCart(); renderCart(); };
-    minus.setAttribute("aria-label", "Scade cantitatea pentru " + p.name);
-    plus.setAttribute("aria-label", "Crește cantitatea pentru " + p.name);
-    const amount = document.createElement("strong");
-    amount.textContent = subtotal.toFixed(2) + " MDL";
-    controls.append(minus, amount, plus, remove);
-
-    row.append(name, controls);
-    cartEl.append(row);
-  });
-
-  if (!count) {
-    cartEl.textContent = "Coșul este gol.";
+  return {selected,total:Math.round(total*100)/100};
+ };
+ const options=[];
+ for(const theme of themes){
+  const groups=theme.groups.map(ids=>ids.map(id=>available.get(id)).filter(Boolean));
+  if(groups.some(g=>!g.length))continue;
+  const variants=[];
+  for(const a of groups[0])for(const b of groups[1]){
+   if(a.id===b.id)continue;
+   const selected=[a,b];let total=selected.reduce((sum,p)=>sum+comboPrice(p),0);
+   if(total>budget)continue;
+   if(theme.optional&&budget-total>=10){
+    const extra=theme.optional.flat().map(id=>available.get(id)).find(p=>p&&!selected.some(x=>x.id===p.id)&&total+comboPrice(p)<=budget);
+    if(extra){selected.push(extra);total+=comboPrice(extra)}
+   }
+   const filled=addVariety(selected,themes.indexOf(theme));variants.push({title:theme.title,selected:filled.selected,total:filled.total});
   }
-
-  document.getElementById("total").textContent =
-    "Total: " + total.toFixed(2) + " MDL (" + count + " produse)";
-  document.getElementById("clearCart").disabled = count === 0;
-}
-
-async function loadProducts() {
-  productsEl.textContent = "Se încarcă produsele...";
-
-  if (typeof supabaseClient === "undefined") { productsEl.textContent = "Conexiunea nu este disponibilă. Reîncarcă pagina."; return; }
-  const { data, error } = await supabaseClient
-    .from("products")
-    .select("id,name,price,image_url,unit,is_available")
-    .eq("is_available", true)
-    .order("name");
-
-  if (error) {
-    productsEl.textContent =
-      "Eroare la încărcarea produselor: " + error.message;
-    return;
+  variants.sort((a,b)=>b.total-a.total);
+  if(variants.length)options.push(...variants.slice(0,Math.min(6,variants.length)));
+ }
+ if(!options.length){root.textContent="Pentru acest buget nu există încă o combinație potrivită. Mărește puțin bugetul.";return}
+ // Prefer different themes and different products instead of repeating the same drink or snack.
+ const chosen=[],usedProducts=new Set(),usedThemes=new Set(),seenKeys=new Set();
+ while(chosen.length<12){
+  let best=null,bestScore=-Infinity;
+  for(const option of options){
+   const key=option.selected.map(p=>p.id).sort((a,b)=>a-b).join(",");
+   if(seenKeys.has(key))continue;
+   const repeats=option.selected.filter(p=>usedProducts.has(p.id)).length;
+   const score=(usedThemes.has(option.title)?-200:100)-repeats*55+option.selected.length*8+Math.min(option.total/budget,1)*10;
+   if(score>bestScore){best=option;bestScore=score}
   }
-
-  products = data || [];
-
-  // Elimină din coș produsele care nu mai sunt disponibile.
-  for (const id of Object.keys(cart)) {
-    if (!products.some(p => String(p.id) === id)) {
-      delete cart[id];
-    }
+  if(!best)break;
+  // Avoid near-identical suggestions: if every product repeats, stop instead.
+  if(chosen.length>=5&&best.selected.every(p=>usedProducts.has(p.id)))break;
+  chosen.push(best);usedThemes.add(best.title);
+  for(const p of best.selected)usedProducts.add(p.id);
+  seenKeys.add(best.selected.map(p=>p.id).sort((a,b)=>a-b).join(","));
+  // One combo per theme keeps the visible suggestions genuinely different.
+  for(const option of options.filter(x=>x.title===best.title))seenKeys.add(option.selected.map(p=>p.id).sort((a,b)=>a-b).join(","));
+ }
+ const summary=document.createElement("p");summary.textContent=chosen.length+" combinații variate pentru bugetul tău · la sume mari, coșuri mai bogate";root.append(summary);
+ for(const combo of chosen){
+  const card=document.createElement("div");card.className="budget-combo";
+  const heading=document.createElement("strong");heading.textContent=combo.title+" · "+cash(combo.total);card.append(heading);
+  const list=document.createElement("div");list.className="budget-combo-items";
+  for(const p of combo.selected){const item=document.createElement("div"),photo=shopProductImageUrl(p);
+   if(photo){const im=document.createElement("img");im.src=photo;im.alt="";im.loading="lazy";im.onerror=()=>im.remove();item.append(im)}
+   const name=document.createElement("span");name.textContent=p.name+" · "+(fruit(p)?"500 g":p.unit==="kg"?"200 g":"1 buc")+" · "+cash(comboPrice(p));item.append(name);list.append(item)
   }
-
-  saveCart();
-  renderProducts();
-  renderCart();
+  card.append(list);const btn=document.createElement("button");btn.textContent="Adaugă combinația în coș";
+  btn.onclick=()=>{for(const p of combo.selected)cart[p.id]=Math.round(((cart[p.id]||0)+comboQty(p))*1000)/1000;renderCart();btn.textContent="✓ Adăugată în coș"};
+  card.append(btn);root.append(card)
+ }
 }
+function renderCartSuggestions(){
+ const el=$("cartSuggestions");if(!el)return;el.replaceChildren();
+ const ids=Object.entries(cart).filter(([id,qty])=>qty>0).map(([id])=>Number(id));
+ const has=arr=>arr.some(id=>ids.includes(id));
+ const rules=[
+  {base:[18,19,20,21,22],extra:[51,52,53],label:"🥛 Cerealele merg bine cu lapte"},
+  {base:[60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78],extra:[28,29,30,35,36,37],label:"🥤 Un suc lângă snacksuri?"},
+  {base:[86],extra:[56,57,58,59],label:"🍪 Biscuiți lângă ceai"},
+  {base:[56,57,58,59],extra:[51,52,53],label:"🥛 Lapte lângă biscuiți"},
+  {base:[8,9,6,7],extra:[28,29,30,38,39],label:"🥤 O băutură lângă gustare"}
+ ];
+ const offered=new Set();
+ for(const rule of rules){
+  if(!has(rule.base)||has(rule.extra))continue;
+  const p=rule.extra.map(id=>products.find(x=>Number(x.id)===id&&visibleShopProduct(x))).find(Boolean);
+  if(!p||offered.has(p.id))continue;offered.add(p.id);
+  const line=document.createElement("div");line.className="cart-suggestion";
+  const txt=document.createElement("span");txt.textContent=rule.label+" — "+p.name+" ("+cash(p.price)+")";
+  const btn=document.createElement("button");btn.type="button";btn.textContent="+ Adaugă";btn.onclick=()=>{cart[p.id]=(cart[p.id]||0)+1;renderCart()};
+  line.append(txt,btn);el.append(line);if(offered.size>=2)break;
+ }
+}
+function reorderShopItems(order){
+ let count=0,missing=0;for(const item of order.order_items||[]){
+  const p=products.find(x=>Number(x.id)===Number(item.product_id)&&x.is_available);
+  if(!p){missing++;continue}
+  const qty=Number(item.quantity);if(!Number.isFinite(qty)||qty<=0)continue;
+  cart[p.id]=Math.round(((cart[p.id]||0)+qty)*1000)/1000;count++;
+ }
+ if(count){renderCart();navigate("shop");setTimeout(()=>document.getElementById("cartItems")?.scrollIntoView({behavior:"smooth",block:"center"}),0);alert(count+" produse adăugate în coș la prețurile actuale."+(missing?" "+missing+" produse nu mai sunt disponibile.":""))}
+ else alert("Produsele din această comandă nu mai sunt disponibile.");
+}
+let rewardChoice='auto',rewardQuote=null,rewardRequest=0;
+const rewardItems=()=>Object.entries(cart).filter(([id,q])=>q>0).map(([id,q])=>({product_id:Number(id),quantity:q}));
+async function refreshRewardQuote(){
+ const req=++rewardRequest,items=rewardItems(),panel=$("rewardCartPanel");
+ panel.hidden=!items.length||!user;
+ if(!items.length||!user){rewardQuote=null;return}
+ const {data,error}=await supabaseClient.rpc("shop_rewards_quote",{p_items:items,p_choice:rewardChoice});
+ if(req!==rewardRequest)return;
+ if(error){rewardQuote=null;msg("rewardBreakdown","Reducerea nu poate fi calculată: "+error.message);return}
+ rewardQuote=data;
+ const select=$("rewardChoice");select.replaceChildren();
+ for(const [v,label] of [["auto","Automat — cea mai bună reducere"],["none","Fără reducere"],...(data.options||[]).map(o=>[o.id,o.label])]){const op=document.createElement("option");op.value=v;op.textContent=label;select.append(op)}
+ select.value=rewardChoice;
+ msg("rewardBreakdown","Subtotal: "+cash(data.subtotal)+" · Reducere: −"+cash(data.discount)+" · De plată: "+cash(data.total));
+ msg("total","Total de plată: "+cash(data.total));
+}
+$("rewardChoice").onchange=()=>{rewardChoice=$("rewardChoice").value;refreshRewardQuote()};
+$("acceptInviteCode").onclick=async()=>{const code=$("inviteCode").value.trim().toUpperCase();const {error}=await supabaseClient.rpc("shop_rewards_accept_referral",{p_code:code});msg("referralMessage",error?"Cod neacceptat: "+error.message:"Cod înregistrat! Bonusurile apar după prima comandă livrată și achitată.")};
+async function loadReferralCode(){if(!user)return;const {data,error}=await supabaseClient.rpc("shop_rewards_my_code");msg("myReferralCode",error?"Cod indisponibil":data)}
+function renderCart(){const el=$("cartItems");el.replaceChildren();let total=0;for(const [id,qty] of Object.entries(cart)){if(qty<=0)continue;const p=products.find(x=>String(x.id)===id);if(!p)continue;total+=p.price*qty;const row=document.createElement("div");row.className="cart-row";const label=document.createElement("span");label.style.cssText="display:flex;align-items:center;flex-wrap:wrap;gap:8px;min-width:0;width:100%";const thumbUrl=shopProductImageUrl(p);if(thumbUrl){const thumb=document.createElement("img");thumb.src=thumbUrl;thumb.alt=p.name;thumb.loading="lazy";thumb.style.cssText="width:44px;height:44px;object-fit:contain;flex-shrink:0;border-radius:6px";thumb.onerror=()=>thumb.remove();label.append(thumb)}const productName=document.createElement("span");productName.textContent=p.name;productName.style.cssText="display:inline-block;background:#e8ebee;color:#34404a;border:1px solid #d4d9df;border-radius:9px;padding:5px 8px;line-height:1.4;overflow-wrap:anywhere";label.append(productName);const quantityBadge=document.createElement("span");const quantityColors=[["#e7f0ff","#174ea6"],["#e6f5e9","#176a3a"],["#fff0df","#975000"],["#f2e9ff","#6535a1"],["#ffe8ef","#a12758"],["#e3f6f4","#006d69"],["#fff5cf","#805c00"],["#e9edff","#3c4ba0"],["#ffeae2","#a13c20"],["#e7f2f7","#255b76"]];const badgeIndex=((Math.max(1,Math.ceil(qty))-1)%10+10)%10;const badgeColor=quantityColors[badgeIndex];quantityBadge.textContent="×"+(fruit(p)?Number(qty.toFixed(3)):qty);quantityBadge.style.cssText="display:inline-block;white-space:nowrap;flex-shrink:0;border-radius:7px;padding:4px 7px;font-weight:800;background:"+badgeColor[0]+";color:"+badgeColor[1];label.append(quantityBadge);const ctr=document.createElement("span");for(const [sign,delta] of [["−",-1],["+",1]]){const b=document.createElement("button");b.textContent=sign;b.onclick=()=>{cart[id]=Math.max(0,Math.round((cart[id]+delta*(fruit(p)?0.1:1))*1000)/1000);renderCart()};ctr.append(b)}const amount=document.createElement("span");amount.textContent=cash(p.price*qty);row.style.cssText="display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px";label.style.gridColumn="1 / -1";amount.style.gridColumn="1";ctr.style.gridColumn="2";row.append(label,amount,ctr);el.append(row)}if(!el.childElementCount)el.textContent="Coșul este gol.";msg("total","Total: "+cash(total));renderCartSuggestions();refreshRewardQuote()}
+async function loadProducts(){const {data,error}=await supabaseClient.from("products").select("id,name,price,image_url,unit,is_available,category").order("id");if(error){msg("products",error.message);return}products=data||[];categories();renderProducts();renderCart();renderBudgetCombos();if(admin)renderAdminProducts()}
+async function session(){const {data:{user:u}}=await supabaseClient.auth.getUser();user=u;admin=false;profile=null;if(user){const [p,a]=await Promise.all([supabaseClient.from("profiles").select("*").eq("id",user.id).maybeSingle(),supabaseClient.from("admins").select("user_id").eq("user_id",user.id).maybeSingle()]);profile=p.data;admin=!!a.data;if(profile){$("phone").value=profile.phone||"";$("room").value=profile.room_number||"";validatePhoneField()}}if(mode==="admin"&&user&&!admin){mode="shop";alert("Acces interzis: acest cont nu este director.")}const showHomeInfo=!user||mode==="shop";show("homeHeaderActions",showHomeInfo);show("homeLinellaBanner",showHomeInfo);show("homeOrderSchedule",showHomeInfo);show("authPanel",!user);show("menuLogout",!!user);show("shopSection",!!user&&mode==="shop");show("historySection",!!user&&mode==="history");show("loyaltySection",!!user&&mode==="loyalty");show("referralSection",!!user&&mode==="referral");show("adminPanel",!!user&&mode==="admin"&&admin);if(user&&mode==="shop"){await tracking();refreshRewardQuote()}if(user&&mode==="history")await history();if(user&&mode==="loyalty")await loadLoyaltyProgress();if(user&&mode==="referral")await loadReferralCode();if(user&&mode==="admin"&&admin)await adminOrders()}
+function authView(which){clearLoginPasswordError();const signup=which==="signup";$("authTitle").textContent=signup?"✨ Creează cont":"🔑 Intră în cont";show("signupBtn",signup);show("loginBtn",!signup);show("forgotPasswordBtn",!signup);$("authPasswordHint").textContent=signup?"Creează o parolă pentru ShopInternat, nu parola Gmail. Minimum 6 caractere. Ține-o minte!":"Introdu parola contului ShopInternat. Minimum 6 caractere.";$("authLoginTab").style.cssText="font-size:14px;"+(signup?"background:#e7f1eb;color:#176b49":"");$("authSignupTab").style.cssText="font-size:14px;"+(!signup?"background:#e7f1eb;color:#176b49":"");$("authMessage").textContent="";const reopen=document.getElementById("reopenEmailInstructions");if(reopen)reopen.classList.toggle("hidden",!signup)}
+$("authLoginTab").onclick=()=>authView("login");$("authSignupTab").onclick=()=>authView("signup");
+function clearLoginPasswordError(){$("password").classList.remove("login-password-error");$("loginPasswordError").classList.add("hidden")} $("password").addEventListener("input",clearLoginPasswordError);$("email").addEventListener("input",clearLoginPasswordError);$("loginBtn").onclick=async()=>{clearLoginPasswordError();const {error}=await supabaseClient.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});if(error){$("password").classList.add("login-password-error");$("loginPasswordError").classList.remove("hidden");msg("authMessage","");}else{msg("authMessage","");await session()}};
+function accountPopup(heading,description){document.getElementById("accountHelpOverlay")?.remove();const overlay=document.createElement("div");overlay.id="accountHelpOverlay";overlay.style.cssText="position:fixed;inset:0;z-index:99999;background:#000a;display:flex;align-items:center;justify-content:center;padding:18px";const card=document.createElement("section");card.style.cssText="width:min(100%,400px);background:#fff;color:#23382e;border-radius:17px;padding:24px;text-align:center;box-shadow:0 20px 50px #0003";const h=document.createElement("h2");h.textContent=heading;const p=document.createElement("p");p.textContent=description;p.style.cssText="line-height:1.6;white-space:pre-line";const btn=document.createElement("button");btn.textContent="Am înțeles";btn.style.width="100%";btn.onclick=()=>overlay.remove();card.append(h,p,btn);overlay.append(card);document.body.append(overlay)}
+$("forgotPasswordBtn").onclick=async()=>{const email=$("email").value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){accountPopup("📧 Scrie Gmail-ul","Mai întâi scrie adresa de Gmail folosită la contul ShopInternat.");$("email").focus();return}const btn=$("forgotPasswordBtn");btn.disabled=true;const {error}=await supabaseClient.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});btn.disabled=false;if(error){accountPopup("Nu am putut trimite emailul",error.message);return}accountPopup("✉️ Verifică Gmail-ul","Ți-am trimis un link pentru schimbarea parolei contului ShopInternat. Verifică și folderul Spam.")};
+async function openPasswordRecovery(){document.getElementById("passwordRecoveryOverlay")?.remove();const overlay=document.createElement("div");overlay.id="passwordRecoveryOverlay";overlay.style.cssText="position:fixed;inset:0;z-index:100001;background:#000c;display:flex;align-items:center;justify-content:center;padding:18px";const card=document.createElement("section");card.style.cssText="width:min(100%,410px);background:white;color:#23382e;border-radius:17px;padding:23px";const title=document.createElement("h2");title.textContent="🔐 Alege o parolă nouă";const hint=document.createElement("p");hint.textContent="Parola nouă este doar pentru ShopInternat.";const input=document.createElement("input");input.type="password";input.placeholder="Parola nouă (minimum 6 caractere)";input.className="field";const submit=document.createElement("button");submit.textContent="Salvează parola nouă";submit.style.width="100%";const message=document.createElement("p");submit.onclick=async()=>{if(input.value.length<6){message.textContent="Scrie cel puțin 6 caractere.";return}submit.disabled=true;const {error}=await supabaseClient.auth.updateUser({password:input.value});submit.disabled=false;if(error){message.textContent=error.message;return}overlay.remove();history.replaceState(null,"",location.pathname);accountPopup("✅ Parola a fost schimbată","Poți intra acum în ShopInternat cu parola nouă.");await supabaseClient.auth.signOut();await session()};card.append(title,hint,input,submit,message);overlay.append(card);document.body.append(overlay)}
+supabaseClient.auth.onAuthStateChange((event)=>{if(event==="PASSWORD_RECOVERY")setTimeout(openPasswordRecovery,0)});if(location.hash.includes("type=recovery"))setTimeout(openPasswordRecovery,600);function showEmailConfirmationInstructions(){
+ const existing=document.getElementById("emailConfirmationOverlay");
+ if(existing){existing.remove()}
+ const overlay=document.createElement("div");overlay.id="emailConfirmationOverlay";overlay.setAttribute("role","dialog");overlay.setAttribute("aria-modal","true");overlay.setAttribute("aria-label","Confirmă adresa de email");overlay.style.cssText="position:fixed;inset:0;z-index:99999;background:rgba(14,20,19,.7);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:20px;box-sizing:border-box";
+ const panel=document.createElement("div");panel.style.cssText="width:min(100%,410px);max-height:90vh;overflow-y:auto;padding:26px 23px;border-radius:22px;background:#f8f6f0;color:#242924;text-align:center;box-shadow:0 24px 80px #0005;font-family:inherit;box-sizing:border-box";
+ const heading=document.createElement("h2");heading.textContent="✉ Verifică-ți emailul";heading.style.cssText="margin:0 0 15px;color:#243c32";
+ const info=document.createElement("p");info.textContent="Ți-am trimis un link de confirmare pe adresa ta de email.";info.style.cssText="line-height:1.6;font-size:15px;margin:0 0 16px";
+ const steps=document.createElement("div");steps.style.cssText="text-align:left;margin:0 0 16px;line-height:1.6;font-size:14px";
+ const stepsTitle=document.createElement("p");stepsTitle.textContent="Ce trebuie să faci:";stepsTitle.style.cssText="font-weight:700;margin:0 0 8px";
+ const stepsList=document.createElement("ol");stepsList.style.cssText="padding-left:22px;margin:0";
+ ["Deschide Gmail (sau aplicația ta de email).","Caută emailul de confirmare de la ShopInternat / Supabase.","Apasă pe linkul din email, apoi revino pe ShopInternat și conectează-te."].forEach(t=>{const li=document.createElement("li");li.textContent=t;li.style.cssText="margin-bottom:7px";stepsList.append(li)});steps.append(stepsTitle,stepsList);
+ const spam=document.createElement("div");spam.setAttribute("role","note");spam.style.cssText="padding:15px 12px;margin:0 0 19px;border:3px solid #d33223;border-radius:13px;background:#fff0dc;color:#9d2117;text-align:center;box-shadow:0 3px 12px #d3322329";
+ const spamHeading=document.createElement("strong");spamHeading.textContent="⚠️ IMPORTANT! NU AI PRIMIT EMAILUL?";spamHeading.style.cssText="display:block;font-size:17px;line-height:1.35;margin-bottom:8px";
+ const spamText=document.createElement("strong");spamText.textContent="VERIFICĂ FOLDERUL SPAM DIN GMAIL!";spamText.style.cssText="display:block;font-size:20px;line-height:1.3";
+ const spamHint=document.createElement("p");spamHint.textContent="Emailul de confirmare poate ajunge în Spam, nu în Mesaje primite.";spamHint.style.cssText="font-size:13px;margin:9px 0 0;color:#743b2c";
+ spam.append(spamHeading,spamText,spamHint);
+ const ok=document.createElement("button");ok.textContent="Am înțeles";ok.style.cssText="width:100%;padding:13px;border:0;border-radius:12px;background:#245e48;color:white;font-weight:700;cursor:pointer";ok.onclick=()=>overlay.remove();
+ panel.append(heading,info,steps,spam,ok);overlay.append(panel);document.body.append(overlay);ok.focus();
+}
+$("signupBtn").onclick=async()=>{
+ const {error}=await supabaseClient.auth.signUp({email:$("email").value.trim(),password:$("password").value});
+ if(error){msg("authMessage",error.message);return}
+ msg("authMessage","Verifică adresa de email pentru a confirma contul.");
+ let reopen=document.getElementById("reopenEmailInstructions");
+ if(!reopen){reopen=document.createElement("button");reopen.id="reopenEmailInstructions";reopen.type="button";reopen.textContent="📩 Vezi din nou instrucțiunile pentru Gmail";reopen.style.cssText="display:block;margin:10px 0 0;padding:9px 12px;border-radius:10px;border:1px solid #245e48;background:#eaf4ee;color:#245e48;font-size:13px;font-weight:700;cursor:pointer";reopen.onclick=showEmailConfirmationInstructions;$("authMessage").insertAdjacentElement("afterend",reopen)}
+ showEmailConfirmationInstructions();
+};
+function validatePhoneField(){const input=$("phone"),hint=$("phoneHint"),value=input.value.trim();const valid=/^\d{9}$/.test(value);hint.style.color=value&&!valid?"#c62828":"#777";hint.textContent=!value?"Introdu exact 9 cifre.":valid?"✓ Număr corect: 9 cifre.":!/^\d+$/.test(value)?"Folosește doar cifre, fără spații sau +373.":value.length<9?"Prea puține cifre! Mai adaugă "+(9-value.length)+".":"Prea multe cifre! Șterge "+(value.length-9)+".";input.setAttribute("aria-invalid",value&&!valid?"true":"false");return valid}
+$("phone").addEventListener("input",validatePhoneField);
+$("saveProfile").onclick=async()=>{if(!user)return;const phone=$("phone").value.trim(),room=$("room").value.trim();if(!validatePhoneField()){msg("profileMessage","Numărul de telefon trebuie să aibă exact 9 cifre.");return}if(!room){msg("profileMessage","Completează numărul camerei.");return}const {error}=await supabaseClient.from("profiles").upsert({id:user.id,phone,room_number:room},{onConflict:"id"});msg("profileMessage",error?error.message:"Date salvate!");if(!error)await session()};
+function highlightPhoneError(){const input=$("phone"),hint=$("phoneHint");validatePhoneField();hint.style.color="#c62828";if(!input.value.trim())hint.textContent="Introdu exact 9 cifre pentru a putea comanda.";input.scrollIntoView({behavior:"smooth",block:"center"});input.style.border="2px solid #d32f2f";input.style.boxShadow="0 0 0 4px rgba(211,47,47,.18)";input.animate([{transform:"translateX(0)"},{transform:"translateX(-7px)"},{transform:"translateX(7px)"},{transform:"translateX(-5px)"},{transform:"translateX(0)"}],{duration:450,iterations:1});setTimeout(()=>{input.style.border="";input.style.boxShadow=""},2200);input.focus({preventScroll:true})}
+document.querySelectorAll('input[name="shopPaymentMethod"]').forEach(input=>input.addEventListener("change",()=>{const cashSelected=document.querySelector('input[name="shopPaymentMethod"]:checked')?.value==="cash";$("checkoutBtn").textContent=cashSelected?"Am achitat cash — trimite cererea":"Am achitat prin MIA — trimite cererea";$("checkoutBtn").disabled=false;$("mainCashInfo").hidden=!cashSelected;$("paymentChoiceInfo").textContent=cashSelected?"Sună sau trimite SMS la +373 60 965 556. Ne întâlnim, achiți înainte, apoi confirmăm comanda. Nu promitem rest.":"Transferă suma prin MIA la +373 60 965 556 înainte de trimiterea comenzii."}));$("checkoutBtn").onclick=async()=>{if(document.querySelector('input[name="shopPaymentMethod"]:checked')?.value==="cash"&&!SHOP_CASH_BACKEND_READY){msg("checkoutMessage","Pentru cash, sună sau trimite SMS la +373 60 965 556. Comanda online cash nu este încă activă.");return}if(!/^\d{9}$/.test($("phone").value.trim())||!/^\d{9}$/.test(profile?.phone||"")){msg("checkoutMessage","Corectează numărul de telefon (exact 9 cifre) și salvează datele.");highlightPhoneError();return}if($("phone").value.trim()!==profile.phone){msg("checkoutMessage","Salvează mai întâi numărul de telefon actualizat.");highlightPhoneError();return}if(!profile?.room_number){msg("checkoutMessage","Salvează telefonul și camera.");$("room").scrollIntoView({behavior:"smooth",block:"center"});return}const items=Object.entries(cart).filter(([id,q])=>q>0).map(([id,q])=>({product_id:Number(id),quantity:q}));if(!items.length){msg("checkoutMessage","Coșul este gol.");return}if(!confirm(document.querySelector('input[name="shopPaymentMethod"]:checked')?.value==="cash"?"Ai achitat deja numerar personal directorului? Directorul va verifica înainte să accepte comanda.":"Ai transferat suma totală prin MIA? Directorul va verifica plata înainte să accepte comanda."))return;const btn=$("checkoutBtn");btn.disabled=true;const selectedMethod=document.querySelector('input[name="shopPaymentMethod"]:checked')?.value==="cash"?"cash":"mia";const {data,error}=await supabaseClient.rpc("shop_rewards_checkout",{p_items:items,p_method:selectedMethod,p_choice:rewardChoice});btn.disabled=false;if(error){msg("checkoutMessage","Comanda nu a fost trimisă: "+error.message);$("checkoutMessage").scrollIntoView({behavior:"smooth",block:"center"});return}const placedId=data.order_id;cart={};rewardChoice="auto";renderCart();msg("checkoutMessage","Cererea #"+placedId+" a fost trimisă. Așteaptă confirmarea plății de către director.");await tracking();try{const {data:{session:s}}=await supabaseClient.auth.getSession();if(s?.access_token){const response=await fetch("/api/notify",{method:"POST",headers:{"content-type":"application/json",authorization:"Bearer "+s.access_token},body:JSON.stringify({order_id:placedId})});if(!response.ok){console.warn("Email director nereușit",response.status);msg("checkoutMessage","Cererea #"+placedId+" a fost înregistrată, dar notificarea Gmail nu a putut fi trimisă. Directorul poate verifica în Panou director → Comenzi.");}}}catch(e){console.warn("Notificarea email nu a putut fi trimisă",e);msg("checkoutMessage","Cererea #"+placedId+" a fost înregistrată, dar notificarea Gmail a eșuat. Verifică Panou director → Comenzi.")}};
+async function editShopOrder(o){
+ const local=new Date(new Date().toLocaleString("en-US",{timeZone:"Europe/Chisinau"}));if(local.getHours()>20||(local.getHours()===20&&local.getMinutes()>=40)){alert("Editarea se închide la 20:40.");return}
+ const {data:products,error}=await supabaseClient.from("products").select("id,name,price,category,is_available").eq("is_available",true).order("name");if(error){alert(error.message);return}
+ const overlay=document.createElement("div");overlay.style.cssText="position:fixed;inset:0;background:#0009;z-index:10050;display:flex;align-items:center;justify-content:center;padding:14px";
+ const panel=document.createElement("div");panel.style.cssText="background:white;color:#17212b;border-radius:15px;padding:18px;width:100%;max-width:510px;max-height:90vh;overflow:auto";
+ const title=document.createElement("h3");title.textContent="✏️ Editează comanda #"+o.id;panel.append(title);
+ const hint=document.createElement("p");hint.textContent="Schimbă cantitățile sau adaugă produse. Cantitate 0 = elimină produsul. Salvează până la 20:40.";hint.style.fontSize="13px";panel.append(hint);
+ const existing=new Map((o.order_items||[]).map(i=>[Number(i.product_id),Number(i.quantity)]));const inputs=[];
+ for(const p of products||[]){const row=document.createElement("label");row.style.cssText="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid #eee;font-size:13px";const name=document.createElement("span");name.textContent=p.name+" — "+cash(p.price);const input=document.createElement("input");input.type="number";input.min="0";input.max=fruit(p)?"10":"50";input.step=fruit(p)?"0.05":"1";input.value=String(existing.get(Number(p.id))||0);input.style.cssText="width:78px;flex-shrink:0";row.append(name,input);panel.append(row);inputs.push({p,input})}
+ const total=document.createElement("p");total.style.fontWeight="bold";panel.append(total);
+ const calculate=()=>{let sum=0;for(const {p,input} of inputs)sum+=Number(p.price)*(Number(input.value)||0);total.textContent="Total nou: "+cash(sum)+" • Anterior: "+cash(o.total)};inputs.forEach(x=>x.input.addEventListener("input",calculate));calculate();
+ const actions=document.createElement("div");actions.style.cssText="display:flex;gap:9px;margin-top:12px";const close=document.createElement("button");close.textContent="Înapoi";close.style.background="#69736d";close.onclick=()=>overlay.remove();const save=document.createElement("button");save.textContent="Salvează modificările";save.onclick=async()=>{const items=inputs.filter(x=>Number(x.input.value)>0).map(x=>({product_id:Number(x.p.id),quantity:Number(x.input.value)}));if(!items.length){alert("Alege cel puțin un produs.");return}if(!confirm("Salvezi modificările comenzii #"+o.id+"? Dacă totalul s-a schimbat, verifică diferența de plată cu directorul."))return;save.disabled=true;const {error}=await supabaseClient.rpc("edit_my_shop_order",{p_order_id:o.id,p_items:items});save.disabled=false;if(error){alert(error.message);return}overlay.remove();alert("✅ Comanda a fost actualizată! Dacă suma diferă, contactează directorul pentru diferența de plată.");await tracking()};actions.append(close,save);panel.append(actions);overlay.append(panel);overlay.onclick=e=>{if(e.target===overlay)overlay.remove()};document.body.append(overlay)
+}
+function orderCard(o,hist){const div=document.createElement("div");div.className=hist?"history-entry":"track";const h=document.createElement("h3");h.textContent="Comanda #"+o.id+" — "+(o.payment_status==="pending"?"⏳ În așteptarea confirmării plății":o.payment_status==="rejected"?"❌ Plata respinsă":o.payment_status==="approved"?"✅ Plata confirmată · ":"")+({new:"Nouă — primită",preparing:"În pregătire",delivering:"În livrare",delivered:"Livrată",cancelled:"❌ Anulată"}[o.status]||o.status);div.append(h);const p=document.createElement("p");p.textContent="Plasată: "+localDate(o.created_at)+" • Total: "+cash(o.total);div.append(p);const ul=document.createElement("ul");for(const i of o.order_items||[]){const li=document.createElement("li");li.textContent=i.product_name+" × "+i.quantity;ul.append(li)}div.append(ul);if(hist&&o.status==="delivered"){const repeat=document.createElement("button");repeat.textContent="🔄 Comandă din nou";repeat.onclick=()=>reorderShopItems(o);div.append(repeat)}if(!hist&&["new","preparing"].includes(o.status)){const edit=document.createElement("button");edit.textContent="✏️ Editează comanda";edit.style.cssText="margin-right:6px;margin-bottom:6px;padding:6px 9px;font-size:12px";edit.onclick=()=>editShopOrder(o);div.append(edit)}if(!hist&&o.status==="cancelled"){const n=document.createElement("p");n.textContent="Comanda a fost anulată. Va trece în istoric după 21:30.";div.append(n)}if(!hist&&["new","preparing"].includes(o.status)){const b=document.createElement("button");b.textContent="❌ Anulează comanda (până la 20:40)";b.style.cssText="padding:6px 9px;font-size:12px";b.onclick=async()=>{if(!confirm("Sigur vrei să anulezi comanda #"+o.id+"? Poți plasa alta până la ora 20:40."))return;b.disabled=true;const {error}=await supabaseClient.rpc("cancel_my_shop_order",{p_order_id:o.id});if(error)alert(error.message);await tracking()};div.append(b)}return div}
+async function tracking(){if(!user)return;const el=$("tracking");el.textContent="Se încarcă...";const {data,error}=await supabaseClient.from("orders").select("id,total,status,payment_status,created_at,order_items(product_id,product_name,quantity,unit_price)").eq("user_id",user.id).neq("status","delivered").order("created_at",{ascending:false}).limit(30);el.replaceChildren();if(error){show("trackingSection",true);el.textContent=error.message;return}const active=(data||[]).filter(o=>o.status!=="cancelled"||!afterCutoff(o.created_at));show("trackingSection",active.length>0);for(const o of active)el.append(orderCard(o,false))}
+async function history(){if(!user)return;const el=$("historyList");el.textContent="Se încarcă...";const {data,error}=await supabaseClient.from("orders").select("id,total,status,payment_status,created_at,order_items(product_id,product_name,quantity,unit_price)").eq("user_id",user.id).order("created_at",{ascending:false}).limit(100);el.replaceChildren();if(error){el.textContent=error.message;return}const done=(data||[]).filter(o=>o.status==="delivered"||(o.status==="cancelled"&&afterCutoff(o.created_at)));if(!done.length)el.textContent="Nu există comenzi în istoric.";for(const o of done)el.append(orderCard(o,true))}
+$("refreshTracking").onclick=tracking;$("refreshHistory").onclick=history;
+async function loadDirectorHistory(){
+ const el=$("adminHistoryOrders");if(!el)return;
+ el.textContent="Se încarcă istoricul comenzilor...";
+ if(!admin){el.textContent="Accesul la istoric necesită cont de director.";return}
+ try{
+  const cutoff=new Date(Date.now()-86400000).toISOString();
+  const {data:orders,error}=await supabaseClient.from("orders").select("id,total,status,payment_status,payment_method,created_at,user_id").lte("created_at",cutoff).order("created_at",{ascending:false}).limit(1000);
+  if(error)throw error;
+  el.replaceChildren();
+  if(!orders?.length){el.textContent="Nu există comenzi în istoric sau contul nu are permisiunea să le citească.";return}
+  const summary=document.createElement("p");summary.className="admin-help";summary.textContent="Comenzi în istoric: "+orders.length;el.append(summary);
+  const ids=orders.map(o=>o.id);
+  const [itemsResult,profilesResult,emailsResult]=await Promise.all([
+   supabaseClient.from("order_items").select("order_id,product_id,product_name,quantity,unit_price").in("order_id",ids),
+   supabaseClient.from("profiles").select("id,phone,room_number"),
+   supabaseClient.rpc("shop_admin_order_emails")
+  ]);
+  const byOrder=new Map();for(const item of itemsResult.data||[]){if(!byOrder.has(item.order_id))byOrder.set(item.order_id,[]);byOrder.get(item.order_id).push(item)}
+  const profiles=new Map((profilesResult.data||[]).map(p=>[p.id,p]));
+  const emails=new Map((emailsResult.data||[]).map(p=>[p.user_id,p.email]));
+  for(const order of orders){
+   const card=document.createElement("article");card.className="order";
+   const h=document.createElement("h3");h.textContent="Comanda #"+order.id+" — "+cash(order.total);card.append(h);
+   const p=profiles.get(order.user_id)||{};
+   for(const line of ["📅 "+localDate(order.created_at),"🚪 Camera: "+(p.room_number||"Nespecificată"),"📞 Telefon: "+(p.phone||"Nespecificat"),"✉️ Email: "+(emails.get(order.user_id)||"Indisponibil"),"Statut: "+order.status]){
+    const label=document.createElement("p");label.textContent=line;card.append(label);
+   }
+   const list=document.createElement("ul");list.className="director-order-items";
+   for(const item of byOrder.get(order.id)||[]){
+    const li=document.createElement("li");li.className="director-order-item";
+    const thumb=document.createElement("span");thumb.className="director-order-thumb";
+    const prod=products.find(p=>Number(p.id)===Number(item.product_id));
+    const src=shopProductImageUrl(prod);
+    if(src){const img=document.createElement("img");img.src=src;img.alt="";img.loading="lazy";img.onerror=()=>{img.remove();thumb.textContent="Imagine indisponibilă"};thumb.append(img)}
+    else thumb.textContent="Imagine indisponibilă";
+    const name=document.createElement("span");name.className="director-order-name";name.textContent=item.product_name;
+    const qty=document.createElement("span");qty.className="director-order-quantity";qty.append(shopQuantityBadge(item.quantity),document.createTextNode(" × "+cash(item.unit_price)));
+    li.append(thumb,name,qty);list.append(li);
+   }
+   card.append(list);el.append(card);
+  }
+  if(itemsResult.error){const note=document.createElement("p");note.textContent="Produsele nu au putut fi încărcate: "+itemsResult.error.message;el.prepend(note)}
+ }catch(err){el.textContent="Eroare la încărcarea istoricului: "+(err?.message||String(err));console.error("Director history",err)}
+}
+function tab(t){for(const v of ["orders","adminHistory","products","days"]){show(v+"View",v===t);$(v+"Tab").className=v===t?"active":""}if(t==="orders")adminOrders();if(t==="adminHistory")loadDirectorHistory();if(t==="products")renderAdminProducts();if(t==="days")loadDays()}$("ordersTab").onclick=()=>tab("orders");$("adminHistoryTab").onclick=()=>tab("adminHistory");$("refreshAdminHistory").onclick=loadDirectorHistory;$("productsTab").onclick=()=>tab("products");$("daysTab").onclick=()=>tab("days");$("refreshOrders").onclick=()=>adminOrders(false);
+// Cash backend is installed; production release remains separately controlled.
+const SHOP_CASH_BACKEND_READY=true;
+function shopQuantityBadge(quantity){const colors=[["#e7f0ff","#174ea6"],["#e6f5e9","#176a3a"],["#fff0df","#975000"],["#f2e9ff","#6535a1"],["#ffe8ef","#a12758"],["#e3f6f4","#006d69"],["#fff5cf","#805c00"],["#e9edff","#3c4ba0"],["#ffeae2","#a13c20"],["#e7f2f7","#255b76"]];const n=Number(quantity),i=((Math.max(1,Math.ceil(n))-1)%10+10)%10,c=colors[i];const badge=document.createElement("span");badge.textContent="×"+Number(n.toFixed(3));badge.style.cssText="display:inline-block;white-space:nowrap;border-radius:7px;padding:4px 7px;font-weight:800;background:"+c[0]+";color:"+c[1];return badge}
+async function adminOrders(historyMode=false){if(!admin)return;try{const el=$(historyMode?"adminHistoryOrders":"adminOrders");el.textContent="Se încarcă...";const cutoff=new Date(Date.now()-24*60*60*1000).toISOString();const orderQuery=supabaseClient.from("orders").select("id,total,status,payment_status,payment_method,created_at,user_id,order_items(product_id,product_name,quantity,unit_price)");const o=await orderQuery.order("created_at",{ascending:false}).limit(1000);el.replaceChildren();if(o.error){el.textContent="Nu pot încărca cererile: "+o.error.message;return}const [p,e]=await Promise.all([supabaseClient.from("profiles").select("id,phone,room_number"),supabaseClient.rpc("shop_admin_order_emails")]);const profiles=new Map((Array.isArray(p.data)?p.data:[]).map(x=>[x.id,x])),emails=new Map((Array.isArray(e.data)?e.data:[]).map(x=>[x.user_id,x.email]));const visibleOrders=(o.data||[]).filter(order=>historyMode?new Date(order.created_at).getTime()<=new Date(cutoff).getTime():new Date(order.created_at).getTime()>new Date(cutoff).getTime());if(!visibleOrders.length){el.textContent=historyMode?"Nu există comenzi mai vechi de 24 de ore.":"Nu există comenzi din ultimele 24 de ore.";console.info("Director order diagnostics",{historyMode,loaded:o.data?.length,cutoff,oldest:o.data?.at(-1)?.created_at,newest:o.data?.[0]?.created_at});}else if(historyMode){const count=document.createElement("p");count.className="admin-help";count.textContent="Comenzi în istoric: "+visibleOrders.length;el.append(count)}for(const order of visibleOrders){const c=profiles.get(order.user_id)||{},div=document.createElement("article");div.className="order";const h=document.createElement("h3");h.textContent="Comanda #"+order.id+" — "+cash(order.total);div.append(h);for(const line of ["📅 "+localDate(order.created_at),"🚪 Camera: "+(c.room_number||"Nespecificată"),"📞 Telefon: "+(c.phone||"Nespecificat"),"✉️ Email: "+(emails.get(order.user_id)||"Indisponibil")]){const p=document.createElement("p");p.textContent=line;div.append(p)}const ul=document.createElement("ul");ul.className="director-order-items";for(const it of order.order_items||[]){const li=document.createElement("li");li.className="director-order-item";const prod=products.find(p=>Number(p.id)===Number(it.product_id));const thumb=document.createElement("span");thumb.className="director-order-thumb";const imageUrl=shopProductImageUrl(prod);if(imageUrl){const img=document.createElement("img");img.src=imageUrl;img.alt="Fotografie "+it.product_name;img.loading="lazy";img.onerror=()=>{img.remove();thumb.textContent="Imagine indisponibilă";thumb.classList.add("director-order-no-image")};thumb.append(img)}else{thumb.textContent="Imagine indisponibilă";thumb.classList.add("director-order-no-image")}const name=document.createElement("span");name.className="director-order-name";name.textContent=it.product_name;const quantity=document.createElement("span");quantity.className="director-order-quantity";quantity.append(shopQuantityBadge(it.quantity),document.createTextNode(" × "+cash(it.unit_price)));li.replaceChildren(thumb,name,quantity);ul.append(li)}div.append(ul);if(order.payment_status==="pending"&&order.status!=="cancelled"){const pay=document.createElement("p");pay.textContent=order.payment_method==="cash"?"⏳ Plata cash nu este încă confirmată":"⏳ Plata MIA nu este încă confirmată";div.append(pay);const methodLabel=document.createElement("label");methodLabel.textContent="Metoda de plată verificată: ";const method=document.createElement("select");const miaOption=document.createElement("option");miaOption.value="mia";miaOption.textContent="MIA / transfer — activ";method.append(miaOption);const cashOption=document.createElement("option");cashOption.value="cash";cashOption.textContent="Cash / numerar";cashOption.disabled=!SHOP_CASH_BACKEND_READY;method.append(cashOption);method.value=order.payment_method==="cash"?"cash":"mia";method.disabled=true;methodLabel.append(method);div.append(methodLabel);const methodNote=document.createElement("p");methodNote.textContent="Confirmă doar metoda înregistrată la plasarea comenzii și numai după ce ai primit banii.";div.append(methodNote);for(const [ok,label] of [[true,"✓ Confirmă plata și acceptă"],[false,"✕ Respinge plata"]]){const b=document.createElement("button");b.textContent=label;b.onclick=async()=>{if(method.value==="cash"&&!SHOP_CASH_BACKEND_READY){alert("Confirmarea cash nu este încă activă.");return}if(!confirm(ok?(method.value==="cash"?"Ai primit personal "+cash(order.total)+" în numerar?":"Ai verificat în maibank transferul exact de "+cash(order.total)+"?"):"Respingi plata pentru comanda #"+order.id+"?"))return;b.disabled=true;const {error}=await supabaseClient.rpc(method.value==="cash"?"review_shop_cash_payment":"review_shop_order_payment",{p_order_id:order.id,p_approve:ok});if(error){alert(error.message);b.disabled=false;return}try{const {data:{session}}=await supabaseClient.auth.getSession();if(session?.access_token)await fetch("/api/notify-decision",{method:"POST",headers:{"content-type":"application/json",authorization:"Bearer "+session.access_token},body:JSON.stringify({type:"order",id:order.id})})}catch(e){console.warn("Emailul către elev nu a putut fi trimis",e)}await adminOrders(historyMode)};div.append(b)}el.append(div);continue}const sel=document.createElement("select");for(const [v,label] of [["new","Nouă"],["preparing","În pregătire"],["delivering","În livrare"],["delivered","Livrată"],["cancelled","Anulată"]]){const op=document.createElement("option");op.value=v;op.textContent=label;sel.append(op)}sel.value=order.status;sel.onchange=async()=>{const {error}=await supabaseClient.from("orders").update({status:sel.value}).eq("id",order.id);if(error){alert(error.message);sel.value=order.status}else order.status=sel.value};div.append("Statut: ",sel);el.append(div)}}catch(err){console.error("Eroare afișare comenzi director",err);const el=$(historyMode?"adminHistoryOrders":"adminOrders");el.textContent="Eroare la afișarea comenzilor: "+(err?.message||String(err));}}
+function renderAdminProducts(){
+ if(!admin)return;
+ const el=$("adminProducts"),q=$("adminProductSearch").value.trim().toLocaleLowerCase("ro");
+ el.replaceChildren();
+ const filtered=products.filter(p=>(p.name+" "+(p.category||"")).toLocaleLowerCase("ro").includes(q));
+ $("adminProductCount").textContent=filtered.length+" din "+products.length+" produse";
+ if(!filtered.length){const empty=document.createElement("p");empty.textContent="Nu am găsit produse. Încearcă alt cuvânt.";el.append(empty);return}
+ for(const p of filtered){
+  const row=document.createElement("article");row.className="admin-product";
+  const heading=document.createElement("div");heading.className="admin-product-heading";
+  const thumb=document.createElement("div");thumb.className="admin-product-thumb";
+  const imageNumber=images[p.id];
+  const imageUrl=Number(p.id)>88?p.image_url:Number(p.id)===5?"https://raw.githubusercontent.com/Davidbulbas/Shopinternat/main/images/pelmeni_o_pret_mic.jpg":Number(p.id)===15?"https://raw.githubusercontent.com/Davidbulbas/Shopinternat/main/images/produs_025.jpg":Number(p.id)===17?null:Number(p.id)===36?"https://casamega.md/images/detailed/82/23464241.png":imageNumber?"https://raw.githubusercontent.com/Davidbulbas/Shopinternat/"+([20,28].includes(Number(p.id))?"fix/abonament-popup-2026-11-08":"main")+"/images/produs_"+String(imageNumber).padStart(3,"0")+".jpg":p.image_url;
+  if(imageUrl){const im=document.createElement("img");im.src=imageUrl;im.alt="Fotografie "+p.name;im.loading="lazy";im.onerror=()=>{im.remove();thumb.textContent="📦"};thumb.append(im)}else thumb.textContent="📦";
+  const title=document.createElement("strong");title.textContent=p.name;
+  const number=document.createElement("small");number.textContent="#"+p.id;
+  heading.append(thumb,title,number);
+  const field=(label,input)=>{const wrap=document.createElement("label");wrap.className="admin-product-field";const caption=document.createElement("span");caption.textContent=label;wrap.append(caption,input);return wrap};
+  const name=document.createElement("input");name.value=p.name;name.className="field";name.setAttribute("aria-label","Nume produs");
+  const price=document.createElement("input");price.type="number";price.min="0";price.step="0.01";price.value=p.price;price.className="field";price.setAttribute("aria-label","Preț MDL");
+  const cat=document.createElement("input");cat.value=p.category||"";cat.className="field";cat.setAttribute("aria-label","Categorie");
+  const available=document.createElement("input");available.type="checkbox";available.checked=p.is_available;
+  const status=document.createElement("label");status.className="admin-product-available";status.append(available,document.createTextNode("Disponibil"));
+  const save=document.createElement("button");save.type="button";save.textContent="💾 Salvează";save.className="admin-product-save";
+  const feedback=document.createElement("span");feedback.className="admin-product-feedback";feedback.setAttribute("role","status");
+  save.onclick=async()=>{
+   const value=Number(price.value);
+   if(!name.value.trim()||price.value.trim()===""||!Number.isFinite(value)||value<0){feedback.textContent="Completează numele și un preț valid.";feedback.className="admin-product-feedback error";return}
+   save.disabled=true;save.textContent="Se salvează...";feedback.textContent="";
+   const {error}=await supabaseClient.from("products").update({name:name.value.trim(),price:value,category:cat.value.trim(),is_available:available.checked}).eq("id",p.id);
+   if(error){feedback.textContent="Eroare: "+error.message;feedback.className="admin-product-feedback error";save.disabled=false;save.textContent="💾 Salvează"}
+   else{p.name=name.value.trim();p.price=value;p.category=cat.value.trim();p.is_available=available.checked;title.textContent=p.name;feedback.textContent="✓ Salvat";feedback.className="admin-product-feedback success";save.disabled=false;save.textContent="💾 Salvează";categories();renderProducts();renderCart()}
+  };
+  const actions=document.createElement("div");actions.className="admin-product-actions";actions.append(status,save,feedback);
+  row.append(heading,field("Denumire / gramaj",name),field("Preț (MDL)",price),field("Categorie",cat),actions);
+  el.append(row);
+ }
+}
+$("adminProductSearch").addEventListener("input",renderAdminProducts);
+async function loadDays(){const data=await schedule(),el=$("daysList");el.replaceChildren();for(const d of data){const label=document.createElement("label");label.className="day";const cb=document.createElement("input");cb.type="checkbox";cb.dataset.weekday=d.weekday;cb.checked=d.enabled;label.append(cb,document.createTextNode(days[d.weekday-1]));el.append(label)}}
+$("saveDays").onclick=async()=>{const b=$("saveDays");b.disabled=true;for(const x of $("daysList").querySelectorAll("input")){const {error}=await supabaseClient.from("shop_schedule").update({enabled:x.checked}).eq("weekday",Number(x.dataset.weekday));if(error){msg("daysMessage",error.message);b.disabled=false;return}}msg("daysMessage","Program salvat!");b.disabled=false;await schedule()};
+$("search").oninput=renderProducts;loadProducts();schedule();session();setInterval(()=>{if(user&&mode==="shop")tracking();if(user&&mode==="history")history()},60000);
 
-document.getElementById("clearCart").addEventListener("click", () => {
-  for (const id of Object.keys(cart)) delete cart[id];
-  saveCart(); renderCart();
-  document.getElementById("cartFeedback").textContent = "Coșul a fost golit.";
-});
+/* Indicator discret pentru cererile de abonament în așteptare (director). */
+const subscriptionBadgeStyle=document.createElement("style");
+subscriptionBadgeStyle.textContent=".shop-subscription-count{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 6px;margin-left:9px;border-radius:999px;background:#d62828;color:white;font-size:12px;font-weight:800;line-height:1;vertical-align:middle;box-sizing:border-box}.shop-subscription-count[hidden]{display:none!important}";
+document.head.append(subscriptionBadgeStyle);
+let pendingSubscriptionCount=0;
+function renderSubscriptionCount(){
+ const buttons=document.querySelectorAll("button");
+ for(const button of buttons){
+  if(!/abonamente\s*[·•-]?\s*aprobări/i.test(button.textContent.replace(/\s*\d+\s*$/,"")))continue;
+  let badge=button.querySelector(".shop-subscription-count");
+  if(!badge){badge=document.createElement("span");badge.className="shop-subscription-count";badge.setAttribute("aria-label","Cereri de abonament în așteptare");button.appendChild(badge)}
+  if(badge.hidden!==(pendingSubscriptionCount===0))badge.hidden=pendingSubscriptionCount===0;
+  if(badge.textContent!==String(pendingSubscriptionCount))badge.textContent=String(pendingSubscriptionCount);
+ }
+}
+async function refreshSubscriptionCount(){
+ if(!user||!admin){pendingSubscriptionCount=0;renderSubscriptionCount();return}
+ try{
+  const {count,error}=await supabaseClient.from("shop_subscriptions").select("id",{count:"exact",head:true}).eq("status","pending");
+  if(error)throw error;
+  pendingSubscriptionCount=count||0;
+  renderSubscriptionCount();
+ }catch(e){console.warn("Nu s-a putut actualiza numărul cererilor de abonament",e)}
+}
+const subscriptionBadgeObserver=new MutationObserver(()=>{if(user&&admin)renderSubscriptionCount()});
+subscriptionBadgeObserver.observe(document.body,{childList:true,subtree:true});
+setInterval(refreshSubscriptionCount,15000);
+document.addEventListener("click",event=>{if(event.target.closest("button")?.textContent.match(/abonamente|aprob|resping/i))setTimeout(refreshSubscriptionCount,1200)},true);
+setTimeout(refreshSubscriptionCount,1000);
 
-document.getElementById("search")
-  .addEventListener("input", renderProducts);
-
-renderCart();
-loadProducts();
-</script>
-
-</body>
-</html>
+/* Numărul propunerilor de produse în panoul directorului. */
+const suggestionBadgeStyle=document.createElement("style");
+suggestionBadgeStyle.textContent=".shop-suggestion-count{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 6px;margin-left:9px;border-radius:999px;background:#d62828;color:white;font-size:12px;font-weight:800;line-height:1;vertical-align:middle;box-sizing:border-box}.shop-suggestion-count[hidden]{display:none!important}";
+document.head.append(suggestionBadgeStyle);
+let productSuggestionCount=0;
+function renderProductSuggestionCount(){
+ for(const button of document.querySelectorAll("button")){
+  if(!/propuneri\s+de\s+produse/i.test(button.textContent))continue;
+  let badge=button.querySelector(".shop-suggestion-count");
+  if(!badge){badge=document.createElement("span");badge.className="shop-suggestion-count";badge.setAttribute("aria-label","Număr propuneri de produse");button.appendChild(badge)}
+  if(badge.hidden!==(productSuggestionCount===0))badge.hidden=productSuggestionCount===0;
+  if(badge.textContent!==String(productSuggestionCount))badge.textContent=String(productSuggestionCount);
+ }
+}
+async function refreshProductSuggestionCount(){
+ if(!user||!admin){productSuggestionCount=0;renderProductSuggestionCount();return}
+ try{
+  const {count,error}=await supabaseClient.from("product_suggestions").select("id",{count:"exact",head:true});
+  if(error)throw error;
+  productSuggestionCount=count||0;
+  renderProductSuggestionCount();
+ }catch(e){console.warn("Numărul propunerilor nu a putut fi actualizat",e)}
+}
+const suggestionBadgeObserver=new MutationObserver(()=>{if(user&&admin)renderProductSuggestionCount()});
+suggestionBadgeObserver.observe(document.body,{childList:true,subtree:true});
+setInterval(refreshProductSuggestionCount,15000);
+document.addEventListener("click",event=>{if(event.target.closest("button")?.textContent.match(/propuneri\s+de\s+produse/i))setTimeout(refreshProductSuggestionCount,1200)},true);
+setTimeout(refreshProductSuggestionCount,1000);
+</script></body></html>
