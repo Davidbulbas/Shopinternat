@@ -1,16 +1,16 @@
 .cart-surface {
   --cart-ink: var(--ink);
-  --cart-muted: #5d4c39;
-  --cart-paper: #f5f0e7;
+  --cart-muted: var(--shop-muted);
+  --cart-paper: var(--shop-paper);
   --cart-muted-paper: var(--paper);
-  --cart-border: #d8d0c4;
-  --cart-green: #176b49;
-  --cart-green-dark: #145b49;
-  --cart-green-soft: #e4f3e9;
-  --cart-green-border: #9ec9b0;
-  --cart-amber: #765020;
-  --cart-amber-soft: #fff4df;
-  --cart-on-accent: #f8f2e9;
+  --cart-border: var(--shop-border);
+  --cart-green: var(--shop-accent-fill);
+  --cart-green-dark: var(--shop-accent);
+  --cart-green-soft: var(--shop-accent-soft);
+  --cart-green-border: var(--shop-accent-border);
+  --cart-amber: var(--shop-amber);
+  --cart-amber-soft: var(--shop-amber-soft);
+  --cart-on-accent: var(--shop-on-accent);
   --cart-gutter: clamp(12px, 3vw, 28px);
   color: var(--cart-ink);
 }
@@ -30,21 +30,8 @@
   overflow: hidden;
   border: 1px solid #d2c8b9;
   border-radius: 20px;
-  background: #f5f0e7;
+  background: var(--shop-paper);
   box-shadow: 0 22px 65px #292b2b55;
-}
-
-.cart-modal[open] {
-  animation: shopFade .18s ease-out;
-}
-
-.cart-modal::backdrop {
-  background: #0008;
-  backdrop-filter: blur(4px);
-}
-
-html:has(.cart-modal[open]) {
-  overflow: hidden;
 }
 
 .cart-modal .cart-surface {
@@ -67,7 +54,7 @@ html:has(.cart-modal[open]) {
 
 .cart-heading h2 {
   margin: 0;
-  font-size: clamp(1.45rem, 4vw, 1.95rem);
+  font-size: clamp(1.5rem, 4vw, 1.75rem);
   line-height: 1.15;
 }
 
@@ -198,7 +185,7 @@ html:has(.cart-modal[open]) {
 
 .cart-product-info span {
   color: var(--cart-muted);
-  font-size: .875rem;
+  font-size: .9375rem;
 }
 
 .cart-quantity {
@@ -326,7 +313,7 @@ html:has(.cart-modal[open]) {
 }
 
 .cart-grand-total dd {
-  font-size: clamp(1.22rem, 4vw, 1.55rem);
+  font-size: clamp(1.625rem, 5vw, 2rem);
   font-weight: 800;
 }
 
@@ -386,7 +373,7 @@ html:has(.cart-modal[open]) {
   border-radius: 12px;
   background: var(--cart-paper);
   cursor: pointer;
-  transition: background-color .16s, border-color .16s;
+  transition: background-color var(--motion-select) ease, border-color var(--motion-select) ease, transform var(--motion-press) var(--motion-ease);
 }
 
 .cart-payment-card:has(input[value="cash"]) {
@@ -463,12 +450,24 @@ html:has(.cart-modal[open]) {
   border: 2px solid var(--cart-method);
 }
 
-.cart-payment-card input:checked ~ .cart-radio-mark::after {
+.cart-radio-mark::after {
   width: 10px;
   height: 10px;
   border-radius: 50%;
   background: var(--cart-method);
+  opacity: 0;
+  transform: scale(.55);
+  transition: opacity var(--motion-select) ease, transform var(--motion-select) var(--motion-ease);
   content: "";
+}
+
+.cart-payment-card input:checked ~ .cart-radio-mark::after {
+  opacity: 1;
+  transform: none;
+}
+
+.cart-payment-icon {
+  transition: color var(--motion-select) ease, background-color var(--motion-select) ease;
 }
 
 .cart-instructions {
@@ -481,8 +480,8 @@ html:has(.cart-modal[open]) {
 .cart-instructions > p:first-child {
   margin: 0;
   color: var(--cart-muted);
-  font-size: .875rem;
-  line-height: 1.4;
+  font-size: 1rem;
+  line-height: 1.45;
 }
 
 .cart-contact {
@@ -522,7 +521,7 @@ html:has(.cart-modal[open]) {
   min-height: 44px;
   padding: 5px 8px;
   border-radius: 9px;
-  font-size: .8125rem;
+  font-size: .9375rem;
   white-space: nowrap;
 }
 
@@ -551,6 +550,7 @@ html:has(.cart-modal[open]) {
   box-shadow: none;
   transform: none;
   color: var(--cart-on-accent);
+  font-size: 1.0625rem;
   font-weight: 740;
   line-height: 1.25;
 }
@@ -599,7 +599,7 @@ html:has(.cart-modal[open]) {
   right: -5px;
   min-width: 24px;
   padding: 3px 5px;
-  border: 2px solid #f8f2e9;
+  border: 2px solid var(--shop-on-accent);
   border-radius: 30px;
   background: #9b674e;
   color: white;
@@ -633,4 +633,21 @@ html:has(.cart-modal[open]) {
   #checkoutBtn {
     grid-column: 2;
   }
+}
+
+.cart-thumb {
+  display: grid;
+  place-items: center;
+  color: var(--cart-muted);
+}
+
+.cart-thumb > * { grid-area: 1 / 1; }
+.cart-thumb img { z-index: 1; }
+
+#shopCart { scroll-margin-block: 70px; }
+#checkoutMessage[data-tone] { color: var(--shop-tone, var(--cart-ink)); background: var(--shop-tone-bg, var(--cart-muted-paper)); }
+
+@media (max-width: 380px) {
+  .cart-row { column-gap: 6px; }
+  .cart-grand-total dd { font-size: 1.625rem; }
 }

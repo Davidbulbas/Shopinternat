@@ -26,6 +26,7 @@ button:disabled{opacity:.5}
 #status{white-space:pre-wrap}
 [hidden]{display:none!important}
 </style>
+<link rel="stylesheet" href="./shop-ui.css">
 </head>
 <body>
 <header>
@@ -36,8 +37,10 @@ button:disabled{opacity:.5}
 <section id="loginBox" class="card">
 <h2>Autentificare</h2>
 <form id="loginForm">
-<input id="email" type="email" placeholder="Email" required>
-<input id="password" type="password" placeholder="Parolă" required>
+<label for="email">Email</label>
+<input id="email" type="email" autocomplete="username" placeholder="Email" required>
+<label for="password">Parolă</label>
+<input id="password" type="password" autocomplete="current-password" placeholder="Parolă" required>
 <button>Conectare</button>
 </form>
 </section>
@@ -75,10 +78,11 @@ button:disabled{opacity:.5}
 </div>
 </section>
 
-<p id="status" role="status"></p>
+<p id="status" class="shop-message" role="status"></p>
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="./shop-ui.js"></script>
 <script src="./supabase-config.js"></script>
 <script>
 const $ = id => document.getElementById(id);
@@ -87,7 +91,7 @@ let editingId = null;
 let adminReady = false;
 
 function status(message) {
-  $("status").textContent = message;
+  ShopUI.message($("status"),message);
 }
 
 async function checkAdmin() {
@@ -117,11 +121,12 @@ $("loginForm").addEventListener("submit",async e=>{
   e.preventDefault();
   status("");
 
-  const {error} = await supabaseClient.auth
-    .signInWithPassword({
-      email:$("email").value,
-      password:$("password").value
-    });
+  const submit = e.currentTarget.querySelector("button");
+  if (submit.disabled) return;
+  const {error} = await ShopUI.busy(submit, () => supabaseClient.auth.signInWithPassword({
+    email:$("email").value,
+    password:$("password").value
+  }));
 
   if(error) {
     status("Autentificare eșuată: "+error.message);
@@ -303,7 +308,7 @@ async function toggleProduct(p){
 }
 
 async function deleteProduct(p){
-  if(!confirm("Ștergi definitiv produsul "+p.name+"?"))return;
+  if(!await ShopUI.confirm("Ștergi definitiv produsul "+p.name+"?"))return;
 
   const {data,error}=await supabaseClient
     .from("products")
