@@ -28,22 +28,31 @@ const SubscriptionUI = (() => {
     return item;
   }
 
-  function status(info, list, active, pending, showLastRequest = true) {
+  function getStatus(list) {
+    const now = Date.now();
+    const active = list.find(entry => entry.status === "approved" && Date.parse(entry.expires_at) > now);
+    if (active) return { state: "active", subscription: active };
+    const pending = list.find(entry => entry.status === "pending");
+    if (pending) return { state: "pending", subscription: pending };
     const latest = list[0];
-    const subscription = active || pending || latest;
-    const state = active ? "active" : pending ? "pending" :
-      latest?.status === "rejected" ? "rejected" :
-      ["approved", "expired"].includes(latest?.status) ? "expired" : latest ? "other" : "none";
+    if (!latest) return { state: "none" };
+    if (latest.status === "rejected") return { state: "rejected", subscription: latest };
+    const expired = latest.status === "expired" ||
+      (latest.status === "approved" && Date.parse(latest.expires_at) <= now);
+    return { state: expired ? "expired" : "other", subscription: latest };
+  }
+
+  function renderStatus(info, { state, subscription }, showLastRequest) {
     const [label, symbol] = {
-      active: ["Activ", "success"], expired: ["Expirat", "clock"], pending: ["În așteptare", "clock"],
+      active: ["Abonament activ", "success"], expired: ["Expirat", "clock"], pending: ["În așteptare", "clock"],
       rejected: ["Respins", "error"], none: ["Fără abonament", "info"], other: ["Stare indisponibilă", "info"]
     }[state];
-    const title = element("h3", "", "Starea abonamentului");
     const badge = element("span", "subscription-badge", label);
     badge.prepend(icon(symbol));
     badge.dataset.state = state;
     const header = element("div", "subscription-status-heading");
-    header.append(title, badge);
+    if (state !== "active") header.append(element("h3", "", "Starea abonamentului"));
+    header.append(badge);
 
     const amount = element("div", "subscription-amount");
     amount.append(element("span", "", "Valoare"), element("strong", "",
@@ -54,19 +63,20 @@ const SubscriptionUI = (() => {
       detail("Expirare", subscription?.expires_at, "clock")
     );
     const content = [header, amount, dates];
-    if (pending && !active) {
+    if (state === "pending") {
       const request = element("dl", "subscription-dates");
-      request.append(detail("Cerere trimisă", pending.requested_at, "send"));
+      request.append(detail("Cerere trimisă", subscription.requested_at, "send"));
       content.push(element("p", "subscription-note", "Directorul verifică plata."), request);
     }
     if (state === "rejected") {
       content.push(element("p", "subscription-note", "Poți solicita un abonament nou, dacă este permis."));
     }
-    if (subscription?.flex_dates?.length) {
+    if (state !== "active" && subscription?.flex_dates?.length) {
       const days = subscription.flex_dates.map(day => day.split("-").reverse().join("."));
       content.push(element("p", "subscription-note", "Zile Flex · " + days.join(", ")));
     }
-    if (showLastRequest && latest && latest !== active && latest !== pending) {
+    if (showLastRequest && (state === "expired" || state === "rejected")) {
+      const latest = subscription;
       const review = { approved: "aprobată", rejected: "respinsă", expired: "expirată" }[latest.status] || "în așteptare";
       const last = element("p", "subscription-note",
         `Ultima cerere · ${latest.amount} MDL · ${review}${Number.isFinite(Date.parse(latest.requested_at)) ? " · " + dateFormat.format(new Date(latest.requested_at)) : ""}`);
@@ -143,7 +153,7 @@ const SubscriptionUI = (() => {
     return [mia, cash];
   }
 
-  function open(options) {
+  function open({ userId, limit, renderPlans, renderHistory }) {
     replaceDialog("subscriptionQuickInfo");
     const dialog = element("dialog", "subscription-window");
     dialog.id = "subscriptionQuickInfo";
@@ -158,14 +168,113 @@ const SubscriptionUI = (() => {
     header.append(title, close);
 
     const information = element("section", "subscription-card subscription-status");
-    const statusMessage = element("p", "shop-loading", "Se încarcă abonamentul...");
-    statusMessage.setAttribute("role", "status");
-    information.append(statusMessage);
-    information.setAttribute("aria-busy", "true");
-    const plans = element("div", "subscription-plans");
-    panel.append(header, information, ...payment(options), plans);
+    information.setAttribute("aria-live", "polite");
+    const purchase = element("div", "subscription-plans subscription-purchase");
+    const history = element("div", "subscription-plans");
+    const menu = !!renderHistory;
+    panel.append(header, information, purchase, history);
+
+    let request = 0;
+    let checking = false;
+    let expiryTimer;
+    let expiresAt;
+    let renderedStatus;
+    let renderedHistory;
+
+    function showMessage(text, style) {
+      if (purchase.contains(document.activeElement)) close.focus({ preventScroll: true });
+      purchase.replaceChildren();
+      history.replaceChildren();
+      renderedStatus = undefined;
+      renderedHistory = undefined;
+      information.setAttribute("aria-busy", String(style === "loading"));
+      const notice = element("p", style === "loading" ? "shop-loading" : "shop-message", text);
+      if (style === "error") notice.dataset.tone = "error";
+      information.replaceChildren(notice);
+    }
+
+    function updateContents(list) {
+      const status = getStatus(list);
+      const statusKey = JSON.stringify(status);
+      if (statusKey !== renderedStatus) {
+        renderedStatus = statusKey;
+        renderStatus(information, status, !menu);
+      }
+
+      const canPurchase = ["none", "expired", "rejected"].includes(status.state);
+      if (canPurchase && !purchase.childElementCount) {
+        const plans = element("div", "subscription-plans");
+        purchase.append(...payment({ menu, clipboardPhone: menu ? "+37360965556" : "060965556" }), plans);
+        renderPlans(plans, () => readStatus(true));
+      } else if (!canPurchase && purchase.childElementCount) {
+        if (purchase.contains(document.activeElement)) close.focus({ preventScroll: true });
+        purchase.replaceChildren();
+      }
+
+      if (renderHistory) {
+        const entries = status.state === "active" ? [] : list;
+        const historyKey = JSON.stringify(entries);
+        if (historyKey !== renderedHistory) {
+          renderedHistory = historyKey;
+          history.replaceChildren();
+          renderHistory(history, entries);
+        }
+      }
+
+      clearTimeout(expiryTimer);
+      expiresAt = status.state === "active" ? Date.parse(status.subscription.expires_at) : undefined;
+      if (expiresAt) {
+        const remaining = Math.max(0, expiresAt - Date.now());
+        expiryTimer = setTimeout(refreshVisible, Math.min(remaining, 2_147_483_647));
+      }
+    }
+
+    async function readStatus(showLoading = false) {
+      if (!dialog.open || (checking && !showLoading)) return;
+      const currentRequest = ++request;
+      checking = true;
+      if (showLoading) {
+        clearTimeout(expiryTimer);
+        expiresAt = undefined;
+        showMessage("Se verifică abonamentul...", "loading");
+      }
+      try {
+        const id = await userId;
+        if (!dialog.open || currentRequest !== request) return;
+        if (!id) {
+          showMessage("Conectează-te pentru a vedea abonamentul.", "info");
+          return;
+        }
+        const { data, error } = await supabaseClient.from("shop_subscriptions")
+          .select("id,status,amount,requested_at,starts_at,expires_at,flex_dates")
+          .eq("user_id", id).order("requested_at", { ascending: false }).limit(limit);
+        if (error) throw error;
+        if (dialog.open && currentRequest === request) updateContents(data || []);
+      } catch (error) {
+        if (!dialog.open || currentRequest !== request) return;
+        clearTimeout(expiryTimer);
+        expiresAt = undefined;
+        showMessage(menu ? error.message : "Nu am putut încărca abonamentul: " + error.message, "error");
+      } finally {
+        if (currentRequest === request) checking = false;
+      }
+    }
+
+    function refreshVisible() {
+      if (document.visibilityState === "visible") readStatus(expiresAt !== undefined && Date.now() >= expiresAt);
+    }
+
     openDialog(dialog, panel, { backdrop: true });
-    return { dialog, information, plans };
+    readStatus(true);
+    const poll = setInterval(refreshVisible, 15000);
+    document.addEventListener("visibilitychange", refreshVisible);
+    window.addEventListener("focus", refreshVisible);
+    dialog.addEventListener("close", () => {
+      clearInterval(poll);
+      clearTimeout(expiryTimer);
+      document.removeEventListener("visibilitychange", refreshVisible);
+      window.removeEventListener("focus", refreshVisible);
+    }, { once: true });
   }
 
   function plan(container, name, price, detailText, badge, featured = false) {
@@ -180,5 +289,5 @@ const SubscriptionUI = (() => {
     return card;
   }
 
-  return { open, status, plan };
+  return { open, plan };
 })();

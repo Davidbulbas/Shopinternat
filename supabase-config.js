@@ -47,65 +47,48 @@ window.addEventListener('load',()=>{
  function line(p,content){const el=document.createElement('p');el.textContent=content;p.append(el);return el}
  function btn(p,title,fn){const b=document.createElement('button');b.textContent=title;b.onclick=fn;p.append(b);return b}
  const date=t=>t?new Date(t).toLocaleString('ro-RO',{timeZone:'Europe/Chisinau'}):'';
- async function mySubscription(){
-  const {dialog:windowDialog, information, plans}=SubscriptionUI.open({menu:true,clipboardPhone:"+37360965556"});
-  const {data:{user}}=await supabaseClient.auth.getUser();
-  if(!user){
-   information.removeAttribute("aria-busy");
-   information.textContent="Conectează-te pentru a vedea abonamentul.";
-   return;
+ function mySubscription(){
+  SubscriptionUI.open({
+   userId:supabaseClient.auth.getUser().then(({data})=>data?.user?.id),
+   limit:20,
+   renderPlans:renderMenuSubscriptionPlans,
+   renderHistory:renderSubscriptionHistory
+  });
+ }
+ function renderMenuSubscriptionPlans(plans,refresh){
+  const selection=ShopUI.element("section","subscription-card");
+  const choice=ShopUI.element("select","field");
+  choice.id="subscriptionPlan";
+  choice.innerHTML='<option value="30">Zilnic — 30 MDL (până la 23:59 în ziua activării)</option><option value="100">Săptămânal — 100 MDL (7 zile)</option>';
+  const label=ShopUI.element("label","","Alege abonamentul");
+  label.htmlFor=choice.id;
+  selection.append(label,choice);
+  const submit=ShopUI.element("button","shop-primary","Am achitat — trimite cererea");
+  submit.onclick=async()=>{
+   if(!await ShopUI.confirm("Confirmi că ai transferat "+choice.value+" MDL prin MIA?")||!submit.closest("dialog")?.open)return;
+   const {error}=await ShopUI.busy(submit,()=>supabaseClient.rpc("request_shop_subscription",{p_amount:Number(choice.value)}));
+   if(error){ShopUI.alert(error.message);return}
+   const statusUpdate=refresh();
+   try{
+    const {data:{session}}=await supabaseClient.auth.getSession();
+    if(session?.access_token)await fetch("/api/notify-subscription",{method:"POST",headers:{"content-type":"application/json",authorization:"Bearer "+session.access_token},body:"{}"});
+   }catch(error){console.warn("Notificarea abonamentului nu a putut fi trimisă",error)}
+   await ShopUI.alert("Cererea a fost trimisă directorului.");
+   await statusUpdate;
+  };
+  selection.append(submit);
+  plans.append(selection);
+ }
+ function renderSubscriptionHistory(container,list){
+  if(!list.length)return;
+  const history=ShopUI.element("section","subscription-card");
+  history.append(ShopUI.element("h3","","Istoricul abonamentelor"));
+  for(const entry of list){
+   const state={approved:"Aprobat",pending:"În așteptare",expired:"Expirat",rejected:"Respins"}[entry.status]||"Stare indisponibilă";
+   history.append(ShopUI.element("div","subscription-entry",
+    state+" · "+entry.amount+" MDL · "+date(entry.requested_at)+(entry.expires_at?" · expiră "+date(entry.expires_at):"")));
   }
-  const {data,error}=await supabaseClient.from("shop_subscriptions")
-   .select("id,status,amount,requested_at,starts_at,expires_at,flex_dates")
-   .eq("user_id",user.id).order("requested_at",{ascending:false}).limit(20);
-  if(error){
-   information.removeAttribute("aria-busy");
-   information.replaceChildren();
-   ShopUI.message(information,error.message,"error");
-   return;
-  }
-  const list=data||[];
-  const active=list.find(s=>s.status==="approved"&&new Date(s.expires_at)>new Date());
-  const pending=list.find(s=>s.status==="pending");
-  SubscriptionUI.status(information,list,active,pending,false);
-
-  if(!active&&!pending){
-   const selection=ShopUI.element("section","subscription-card");
-   const choice=ShopUI.element("select","field");
-   choice.id="subscriptionPlan";
-   choice.innerHTML='<option value="30">Zilnic — 30 MDL (până la 23:59 în ziua activării)</option><option value="100">Săptămânal — 100 MDL (7 zile)</option>';
-   const label=ShopUI.element("label","","Alege abonamentul");
-   label.htmlFor=choice.id;
-   selection.append(label,choice);
-   const submit=ShopUI.element("button","shop-primary","Am achitat — trimite cererea");
-   submit.onclick=async()=>{
-    if(!await ShopUI.confirm("Confirmi că ai transferat "+choice.value+" MDL prin MIA?"))return;
-    const {error}=await ShopUI.busy(submit,()=>supabaseClient.rpc("request_shop_subscription",{p_amount:Number(choice.value)}));
-    if(error){ShopUI.alert(error.message);return}
-    try{
-     const {data:{session}}=await supabaseClient.auth.getSession();
-     if(session?.access_token)await fetch("/api/notify-subscription",{method:"POST",headers:{"content-type":"application/json",authorization:"Bearer "+session.access_token},body:"{}"});
-    }catch(error){console.warn("Notificarea abonamentului nu a putut fi trimisă",error)}
-    await ShopUI.alert("Cererea a fost trimisă directorului.");
-    if(windowDialog.open) {
-     ShopUI.closeDialog(windowDialog);
-     mySubscription();
-    }
-   };
-   selection.append(submit);
-   plans.append(selection);
-  }
-
-  if(list.length){
-   const history=ShopUI.element("section","subscription-card");
-   history.append(ShopUI.element("h3","","Istoricul abonamentelor"));
-   for(const entry of list){
-    const state=entry.status==="approved"?"Aprobat":entry.status==="pending"?"În așteptare":"Respins";
-    history.append(ShopUI.element("div","subscription-entry",
-     state+" · "+entry.amount+" MDL · "+date(entry.requested_at)+(entry.expires_at?" · expiră "+date(entry.expires_at):"")));
-   }
-   plans.append(history);
-  }
+  container.append(history);
  }
  window.openSubscriptionFromMenu=mySubscription;
  async function adminSubscriptions(){const p=dialog('💳 Cereri de abonament');const {data:{user}}=await supabaseClient.auth.getUser();if(!user)return;const {data:profile}=await supabaseClient.from('profiles').select('is_admin').eq('id',user.id).single();if(!profile?.is_admin){line(p,'Acces doar pentru director.');return}const {data,error}=await supabaseClient.from('shop_subscriptions').select('id,user_id,status,amount,requested_at,expires_at,flex_dates,flex_days,flex_week_start').order('requested_at',{ascending:false}).limit(100);if(error){line(p,error.message);return}const ids=[...new Set((data||[]).map(s=>s.user_id))];const {data:profiles}=ids.length?await supabaseClient.from('profiles').select('id,full_name,room_number').in('id',ids):{data:[]};const people=new Map((profiles||[]).map(x=>[x.id,x]));const pending=(data||[]).filter(x=>x.status==='pending');if(!pending.length)line(p,'Nu sunt cereri noi.');for(const s of pending){const person=people.get(s.user_id);const row=document.createElement('div');row.className='subscription-entry';const h=document.createElement('strong');h.textContent=(person?.full_name||'Utilizator')+(person?.room_number?' · camera '+person.room_number:'');row.append(h);line(row,s.amount+' MDL · MIA · cerere '+date(s.requested_at));if(s.flex_dates?.length){line(row,'📅 Flex 3 zile: '+s.flex_dates.map(d=>d.split('-').reverse().join('.')).join(', '));}else if(s.flex_days?.length&&s.flex_week_start){line(row,'📅 Flex 3 zile (abonament anterior): '+s.flex_days.map(d=>['Lu','Ma','Mi','Jo','Vi','Sâ','Du'][d-1]).join(', ')+' · săptămâna '+s.flex_week_start);}line(row,'Verifică transferul în maibank înainte de aprobare.');const planLabel=(s.flex_dates?.length||s.flex_days?.length||Number(s.amount)===50)?'Flex 3 zile':Number(s.amount)===30?'azi':'7 zile';const approve=btn(row,'✓ Confirmă plata și activează '+planLabel,()=>review(true));const reject=btn(row,'Respinge',()=>review(false));async function review(ok){if(!await ShopUI.confirm(ok?'Ai verificat în maibank că ai primit '+s.amount+' MDL de la această persoană?':'Respingi cererea?'))return;approve.disabled=reject.disabled=true;const {error}=await supabaseClient.rpc('review_shop_subscription',{p_id:s.id,p_approve:ok});if(error){ShopUI.alert(error.message);approve.disabled=reject.disabled=false;return}try{const {data:{session}}=await supabaseClient.auth.getSession();if(session?.access_token)await fetch('/api/notify-decision',{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+session.access_token},body:JSON.stringify({type:'subscription',id:s.id})})}catch(e){console.warn('Email abonament indisponibil',e)}ShopUI.closeDialog(p.closest('dialog'));adminSubscriptions()}p.append(row)}const history=(data||[]).filter(x=>x.status!=='pending').slice(0,25);if(history.length){const h=document.createElement('h3');h.textContent='Cereri procesate';p.append(h);for(const s of history){const row=document.createElement('div');row.className='subscription-entry';row.textContent=(people.get(s.user_id)?.full_name||'Utilizator')+' · '+(s.status==='approved'?'Aprobat':'Respins')+(s.expires_at?' · până la '+date(s.expires_at):'');p.append(row)}}}
