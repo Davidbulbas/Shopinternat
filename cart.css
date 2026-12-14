@@ -4,8 +4,13 @@
   --cart-paper: #f5f0e7;
   --cart-muted-paper: var(--paper);
   --cart-border: #d8d0c4;
-  --cart-selected: var(--soft);
-  --cart-selected-border: #655036;
+  --cart-green: #176b49;
+  --cart-green-dark: #145b49;
+  --cart-green-soft: #e4f3e9;
+  --cart-green-border: #9ec9b0;
+  --cart-amber: #765020;
+  --cart-amber-soft: #fff4df;
+  --cart-on-accent: #f8f2e9;
   --cart-gutter: clamp(12px, 3vw, 28px);
   color: var(--cart-ink);
 }
@@ -89,13 +94,22 @@ html:has(.cart-modal[open]) {
   transform: none;
 }
 
-.cart-surface :is(.cart-icon-button, .cart-quantity button, .cart-copy-button):hover {
-  background: var(--cart-selected);
+.cart-surface .cart-icon-button:hover {
+  background: var(--soft);
+}
+
+.cart-surface :is(.cart-quantity button, .cart-copy-button) {
+  color: var(--cart-green-dark);
+}
+
+.cart-surface :is(.cart-quantity button, .cart-copy-button):hover {
+  background: var(--cart-green-soft);
 }
 
 .cart-surface :is(.cart-icon-button, .cart-quantity button, .cart-copy-button):focus-visible,
-.cart-surface a:focus-visible {
-  outline-color: var(--cart-selected-border);
+.cart-surface a:focus-visible,
+#checkoutBtn:focus-visible {
+  outline-color: var(--cart-green-dark);
 }
 
 .cart-surface .cart-icon-button[hidden] {
@@ -304,7 +318,8 @@ html:has(.cart-modal[open]) {
 .cart-totals .cart-grand-total {
   margin-top: 5px;
   padding-top: 9px;
-  border-top: 1px solid var(--cart-border);
+  border-top: 1px solid var(--cart-green-border);
+  color: var(--cart-green-dark);
   font-size: 1.0625rem;
   font-weight: 750;
   line-height: 1.25;
@@ -358,6 +373,8 @@ html:has(.cart-modal[open]) {
 }
 
 .cart-payment-card {
+  --cart-method: var(--cart-green-dark);
+  --cart-method-soft: var(--cart-green-soft);
   position: relative;
   display: grid;
   grid-template-columns: 38px minmax(0, 1fr) 20px;
@@ -372,18 +389,23 @@ html:has(.cart-modal[open]) {
   transition: background-color .16s, border-color .16s;
 }
 
+.cart-payment-card:has(input[value="cash"]) {
+  --cart-method: var(--cart-amber);
+  --cart-method-soft: var(--cart-amber-soft);
+}
+
 .cart-payment-card:hover {
-  border-color: var(--cart-selected-border);
+  border-color: var(--cart-method);
 }
 
 .cart-payment-card:has(input:checked) {
-  border-color: var(--cart-selected-border);
-  background: var(--cart-selected);
-  box-shadow: inset 0 0 0 1px var(--cart-selected-border);
+  border-color: var(--cart-method);
+  background: var(--cart-method-soft);
+  box-shadow: inset 0 0 0 1px var(--cart-method);
 }
 
 .cart-payment-card:has(input:focus-visible) {
-  outline: 2px solid var(--cart-selected-border);
+  outline: 2px solid var(--cart-method);
   outline-offset: 2px;
 }
 
@@ -401,8 +423,13 @@ html:has(.cart-modal[open]) {
   width: 38px;
   height: 38px;
   border-radius: 9px;
-  color: var(--cart-selected-border);
-  background: var(--cart-muted-paper);
+  color: var(--cart-method);
+  background: var(--cart-method-soft);
+}
+
+.cart-payment-card input:checked ~ .cart-payment-icon {
+  color: var(--cart-on-accent);
+  background: var(--cart-method);
 }
 
 .cart-payment-icon svg {
@@ -433,14 +460,14 @@ html:has(.cart-modal[open]) {
 }
 
 .cart-payment-card input:checked ~ .cart-radio-mark {
-  border: 2px solid var(--cart-selected-border);
+  border: 2px solid var(--cart-method);
 }
 
 .cart-payment-card input:checked ~ .cart-radio-mark::after {
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: var(--cart-selected-border);
+  background: var(--cart-method);
   content: "";
 }
 
@@ -467,9 +494,13 @@ html:has(.cart-modal[open]) {
 }
 
 .cart-instructions a {
-  color: var(--cart-selected-border);
+  color: var(--cart-green-dark);
   font-weight: 700;
   text-underline-offset: .15em;
+}
+
+#mainCashInfo a {
+  color: var(--cart-amber);
 }
 
 .cart-contact a {
@@ -516,16 +547,16 @@ html:has(.cart-modal[open]) {
   width: 100%;
   min-height: 50px;
   padding: 10px 12px;
-  background: var(--brand-dark);
+  background: var(--cart-green);
   box-shadow: none;
   transform: none;
-  color: #f8f2e9;
+  color: var(--cart-on-accent);
   font-weight: 740;
   line-height: 1.25;
 }
 
 #checkoutBtn:not(:disabled):hover {
-  background: var(--brand);
+  background: var(--cart-green-dark);
 }
 
 #checkoutMessage {
