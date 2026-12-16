@@ -1,0 +1,48 @@
+name: Experimental local AI reviewer
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  local-ai:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Start local model
+        run: |
+          docker run -d --name qa-ollama -p 127.0.0.1:11434:11434 ollama/ollama:0.6.8
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:11434/api/tags && break; sleep 2; done
+          docker exec qa-ollama ollama pull qwen2.5:0.5b
+      - name: Synthetic reviewer smoke test
+        run: |
+          docker exec qa-ollama ollama run qwen2.5:0.5b "Review this synthetic website example: a contact button has no visible label. Identify the usability problem in one sentence."
+      - name: Install LiteLLM adapter
+        run: python3 -m venv /tmp/qa-ai && /tmp/qa-ai/bin/pip install 'litellm==1.67.2'
+      - name: Test local model through common adapter
+        env:
+          LITELLM_LOCAL_MODEL_COST_MAP: "True"
+        run: |
+          /tmp/qa-ai/bin/python - <<'PY'
+          import litellm
+          litellm.telemetry = False
+          response = litellm.completion(model="ollama/qwen2.5:0.5b", api_base="http://127.0.0.1:11434", messages=[{"role":"user","content":"Name one usability issue with an unlabeled button."}], max_tokens=80, timeout=60)
+          assert response.choices[0].message.content.strip()
+          print(response.choices[0].message.content)
+          PY
+      - name: Install CrewAI experimental coordinator
+        run: /tmp/qa-ai/bin/pip install 'crewai==0.130.0'
+      - name: Run two specialist agents on synthetic example
+        env:
+          CREWAI_DISABLE_TELEMETRY: "true"
+          OTEL_SDK_DISABLED: "true"
+        run: |
+          timeout 120 /tmp/qa-ai/bin/python - <<'PY'
+          from crewai import Agent, Task, Crew, LLM, Process
+          llm=LLM(model="ollama/qwen2.5:0.5b",base_url="http://127.0.0.1:11434",temperature=0,max_tokens=160)
+          agents=[Agent(role=role,goal=goal,backstory="Review synthetic examples only.",llm=llm,allow_delegation=False,max_iter=2,verbose=False) for role,goal in [("Accessibility reviewer","Identify accessibility defects"),("Usability reviewer","Identify navigation defects")]]
+          tasks=[Task(description="Review a synthetic page with an unlabeled contact button and no navigation menu. Report one issue relevant to your role.",expected_output="One short finding.",agent=a) for a in agents]
+          print(Crew(agents=agents,tasks=tasks,process=Process.sequential,verbose=False,memory=False).kickoff())
+          PY
+      - name: Cleanup
+        if: always()
+        run: docker rm -f qa-ollama || true
