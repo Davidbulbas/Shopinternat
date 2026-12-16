@@ -481,3 +481,121 @@ main:has(#shopSection:not(.hidden)) {
 .subscription-window:has(.subscription-badge[data-state="active"]) {
   --shop-dialog-width: 420px;
 }
+
+/* Storefront layout for narrow screens */
+@media (max-width: 680px) {
+  #shop-app header {
+    gap: 12px;
+    padding: 64px 14px 14px !important;
+    background: linear-gradient(155deg, #123d32, #1a5441);
+  }
+
+  #shop-app .shop-logo {
+    width: min(260px, 75vw);
+  }
+
+  #shop-app .header-actions:not(.hidden) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  #shop-app .header-actions button {
+    min-height: 44px;
+    padding: 7px 9px;
+    font-size: .8125rem;
+    line-height: 1.25;
+  }
+
+  #shop-app #headerSubscriptionBtn {
+    grid-column: 1 / -1;
+    background: #d8eddf;
+    color: #174b38;
+  }
+
+  #shop-app #floatingNav button {
+    min-height: var(--shop-min-target);
+  }
+
+  #shop-app main {
+    padding-inline: 12px;
+    padding-top: 14px;
+  }
+
+  #shop-app .linella-price-banner {
+    margin-bottom: 10px;
+    padding: 7px 10px;
+  }
+
+  #shop-app #homeOrderSchedule {
+    padding: 10px 12px;
+    line-height: 1.5;
+  }
+
+  #shop-app #search,
+  #shop-app #authPanel .field,
+  #shop-app #deliveryData .field {
+    min-height: var(--shop-min-target);
+    font-size: 1rem;
+  }
+
+  #shop-app #search {
+    border: 1px solid #849d8e;
+    border-radius: 12px;
+    background: #fff;
+  }
+
+  #shop-app .category-catalog {
+    margin: 8px 0 14px;
+    padding: 9px 8px 4px;
+  }
+
+  #shop-app .products {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  #shop-app .product {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+    padding: 9px;
+    border-color: #d4e0d8;
+    background: #fff;
+    box-shadow: 0 2px 8px #193c2610;
+  }
+
+  #shop-app .product :is(img, .product-image-missing) {
+    height: 104px;
+    min-height: 104px;
+    border-radius: 9px;
+    background: #f1f5f1;
+  }
+
+  #shop-app .product :is(h3, p) {
+    min-height: 0;
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  #shop-app .product h3 {
+    line-height: 1.35;
+  }
+
+  #shop-app .product .price {
+    color: #17543e;
+  }
+
+  #shop-app .product .field {
+    min-height: var(--shop-min-target);
+    font-size: 1rem;
+    margin: 0;
+  }
+
+  #shop-app .product button {
+    min-height: var(--shop-min-target);
+    margin-top: auto;
+    line-height: 1.2;
+  }
+}
