@@ -1,0 +1,168 @@
+#pauseBanner:not([hidden]) {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  width:100%;
+  padding:12px 16px;
+  margin:0 0 14px;
+  background:#fff4df;
+  border:1px solid #dfc69a;
+  color:#674318;
+  text-align:left;
+}
+#pauseBanner span { flex:1; overflow-wrap:anywhere; }
+#pauseBanner strong { white-space:nowrap; }
+#checkoutControl[role] { cursor:pointer; border-radius:12px; }
+#checkoutControl[role] #checkoutBtn { pointer-events:none; opacity:1; background:#635950; color:white; }
+.pause-dialog::backdrop { backdrop-filter:blur(7px); }
+.pause-dialog .pause-notice { padding:clamp(20px,5vw,32px); }
+.pause-notice h2 { font-size:clamp(21px,4vw,26px); line-height:1.2; }
+.pause-notice p { line-height:1.55; }
+.pause-body { white-space:pre-wrap; }
+.pause-icon {
+  display:grid;
+  place-items:center;
+  width:50px;
+  height:50px;
+  margin-bottom:18px;
+  background:var(--shop-amber-soft);
+  color:var(--shop-amber);
+  border:1px solid #e2d1b4;
+  border-radius:16px;
+}
+.pause-icon .shop-icon { width:26px; height:26px; }
+.pause-period { background:white; border-radius:14px; padding:16px; border:1px solid var(--shop-border); }
+.pause-period strong { display:flex; align-items:center; gap:8px; color:#625648; font-size:14px; margin-bottom:6px; }
+.pause-next { color:var(--shop-accent); font-weight:600; font-size:15px; }
+.pause-notice button { width:100%; }
+#pauseView { color:#173d31; }
+.pause-heading,.pause-row,.pause-switch,.pause-check,#pausePresets,.pause-legend {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:8px;
+}
+.pause-heading { margin:10px 0 16px; }
+.pause-heading h3,.pause-heading p { margin:0; }
+.pause-heading p,.pause-tip { font-size:14px; color:#52685d; line-height:1.5; }
+#pauseFields { border:0; padding:0; margin:0; min-width:0; }
+.pause-settings,.pause-copy,.pause-dates { display:grid; gap:14px; align-items:start; grid-template-columns:minmax(0,1fr); }
+.pause-block {
+  min-width:0;
+  padding:clamp(10px,2.1vw,24px);
+  background:white;
+  border-radius:16px;
+  border:1px solid #dce7df;
+  box-shadow:0 5px 22px #173d3108;
+}
+#pauseView label { font-weight:650; font-size:15px; min-width:0; }
+#pauseView :is(input,select,textarea):not([type=checkbox]) {
+  display:block;
+  margin:6px 0 0;
+  width:100%;
+  min-width:0;
+  min-height:44px;
+  padding:10px;
+  font:inherit;
+  font-weight:400;
+  font-size:16px;
+  color:#183c30;
+  background:#fbfcfa;
+  border:1px solid #bbcfc3;
+  border-radius:10px;
+}
+#pauseView textarea { resize:vertical; line-height:1.55; }
+#pauseView input:disabled { opacity:.55; }
+.pause-check { justify-content:flex-start; min-height:44px; margin-top:8px; }
+.pause-check input { width:19px; height:19px; }
+#pauseView #pauseOn {
+  appearance:none;
+  width:50px;
+  height:29px;
+  border-radius:24px;
+  padding:4px;
+  margin:0;
+  cursor:pointer;
+  background:#7a8880;
+  transition:background .18s;
+}
+#pauseOn::before {
+  content:"";
+  display:block;
+  background:white;
+  width:21px;
+  height:21px;
+  border-radius:50%;
+  box-shadow:0 1px 4px #1234;
+  transition:transform .18s var(--motion-ease);
+}
+#pauseView #pauseOn:checked { background:var(--shop-accent-fill); }
+#pauseOn:checked::before { transform:translateX(21px); }
+#pauseView button {
+  border:1px solid #cfe1d5;
+  border-radius:10px;
+  color:var(--shop-accent);
+  background:#f3f8f5;
+  font-size:14px;
+  min-height:44px;
+  padding:9px 12px;
+  box-shadow:none;
+  line-height:1.3;
+}
+#pauseView button:active:not(:disabled) { transform:scale(.95); }
+#pauseView #pauseSave { color:white; background:var(--shop-accent-fill); }
+#pauseView #pauseResume { color:#8a3026; background:#fff6f3; border-color:#edd2cb; }
+#pauseView #pauseClear,#pauseView #pauseReload { border:0; background:transparent; text-decoration:underline; text-underline-offset:4px; }
+#pausePresets { justify-content:flex-start; margin:16px 0; gap:6px; }
+#pausePresets button { flex:1 0 auto; padding:8px; }
+#pauseRanges { display:flex; gap:5px; flex-wrap:wrap; max-height:110px; overflow:auto; }
+#pauseRanges span { font-size:13px; padding:4px 7px; color:#254d88; background:#edf4ff; border-radius:7px; }
+#pauseView .pause-month {
+  display:grid;
+  grid-template-columns:36px minmax(0,1fr) 75px 36px;
+  gap:4px;
+  margin:16px 0 8px;
+}
+#pauseView .pause-month :is(select,input) { padding:4px; margin:0; }
+#pauseView .pause-month button { padding:0; font-size:24px; }
+.pause-grid { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:4px; text-align:center; }
+.pause-week { margin:8px 0; font-size:13px; font-weight:700; }
+#pauseView [data-state=free] { --day-bg:#e4f4e9; --day-fg:#175337; }
+#pauseView [data-state=saved] { --day-bg:#ffe4e1; --day-fg:#96291d; }
+#pauseView [data-state=edit] { --day-bg:#265abe; --day-fg:#fff; }
+#pauseView [data-state=off] { --day-bg:#edf0ee; --day-fg:#58635e; }
+#pauseCalendar button {
+  color:var(--day-fg);
+  background:var(--day-bg);
+  padding:0;
+  min-width:0;
+  width:100%;
+  border:0;
+  opacity:1;
+  border-radius:9px;
+  font-variant-numeric:tabular-nums;
+  transition:transform .15s,background-color .2s;
+}
+#pauseCalendar [aria-current=date] { box-shadow:inset 0 0 0 2px currentColor; }
+#pauseCalendar [data-state=saved][aria-pressed=false] { text-decoration:line-through; outline:2px dashed #265abe; outline-offset:-2px; }
+#pauseCalendar button:focus-visible { outline:3px solid #193d69; outline-offset:1px; }
+#pauseCalendar button[data-state=edit] { animation:pausePick .18s ease-out; }
+@keyframes pausePick { from { transform:scale(.9); } }
+.pause-legend { justify-content:flex-start; margin-top:14px; font-size:12px; color:#34483b; }
+.pause-legend span::before { content:""; display:inline-block; margin-right:5px; width:10px; height:10px; border-radius:50%; background:var(--day-fg); }
+.pause-legend span[data-state=edit]::before { background:#265abe; }
+.pause-tip,#pauseFeedback { margin:0; }
+@media(min-width:480px) { .pause-dates { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(min-width:880px) { .pause-settings { grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:20px; } }
+@media(prefers-reduced-motion:reduce) { #pauseCalendar button[data-state], #pauseOn::before { animation:none; transition:none; } }
+#pauseView .pause-month button { min-width:0; width:100%; }
+#pauseView .pause-month input { appearance:textfield; }
+#pauseYear::-webkit-inner-spin-button { appearance:none; }
+#pauseView :is(button,input,select,textarea) { scroll-margin-block:78px 20px; }
+#pauseView button:not(:disabled):hover { filter:brightness(.96); }
+@media(max-width:400px) {
+  #pauseView .pause-month { grid-template-columns:32px minmax(0,1fr) 54px 32px; }
+  #pauseView .pause-month :is(select,input) { font-size:14px; }
+  #pauseCalendar button { border-radius:7px; }
+}
