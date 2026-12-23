@@ -1,3 +1,8 @@
+#pauseBanner, .pause-dialog, #checkoutControl {
+  --pause-red:#981b2c;
+  --pause-tint:#fff0f1;
+  --pause-border:#e8afb6;
+}
 #pauseBanner:not([hidden]) {
   display:flex;
   align-items:center;
@@ -5,29 +10,37 @@
   width:100%;
   padding:12px 16px;
   margin:0 0 14px;
-  background:#fff4df;
-  border:1px solid #dfc69a;
-  color:#674318;
+  background:var(--pause-tint);
+  border:1px solid var(--pause-border);
+  color:var(--pause-red);
   text-align:left;
 }
 #pauseBanner span { flex:1; overflow-wrap:anywhere; }
 #pauseBanner strong { white-space:nowrap; }
 #checkoutControl[role] { cursor:pointer; border-radius:12px; }
-#checkoutControl[role] #checkoutBtn { pointer-events:none; opacity:1; background:#635950; color:white; }
+#checkoutControl[role] #checkoutBtn { pointer-events:none; opacity:1; background:var(--pause-red); color:white; }
 .pause-dialog::backdrop { backdrop-filter:blur(7px); }
 .pause-dialog .pause-notice { padding:clamp(20px,5vw,32px); }
-.pause-notice h2 { font-size:clamp(21px,4vw,26px); line-height:1.2; }
+.pause-notice h2 { color:var(--pause-red); font-size:clamp(21px,4vw,26px); line-height:1.2; }
 .pause-notice p { line-height:1.55; }
-.pause-body { white-space:pre-wrap; }
+.pause-body {
+  white-space:pre-wrap;
+  background:var(--pause-tint);
+  color:var(--pause-red);
+  border-left:4px solid var(--pause-red);
+  border-radius:10px;
+  padding:12px 14px;
+  font-weight:550;
+}
 .pause-icon {
   display:grid;
   place-items:center;
   width:50px;
   height:50px;
   margin-bottom:18px;
-  background:var(--shop-amber-soft);
-  color:var(--shop-amber);
-  border:1px solid #e2d1b4;
+  background:var(--pause-tint);
+  color:var(--pause-red);
+  border:1px solid var(--pause-border);
   border-radius:16px;
 }
 .pause-icon .shop-icon { width:26px; height:26px; }
